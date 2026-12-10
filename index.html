@@ -957,6 +957,80 @@
                 /* パディング含めて横一杯に */
             }
         }
+
+        .treatment-container {
+            text-align: center;
+            padding: 10px;
+            background-color: #ffffff;
+            color: #333;
+            border-radius: 8px;
+            border: 1px solid #ff8ca7;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            max-width: 350px;
+            margin: auto;
+        }
+
+        .treatment-image {
+            text-align: center;
+            margin-top: 15px;
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ff8ca7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 15px auto;
+        }
+
+        .treatment-description {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fafafa;
+            color: #555;
+            border-radius: 8px;
+            border: 1px solid #ff8ca7;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: left;
+            max-width: 350px;
+            margin: 15px auto;
+        }
+
+        .treatment-price {
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff;
+            color: #333;
+            border-radius: 8px;
+            border: 1px solid #ff8ca7;
+            font-weight: bold;
+            font-size: 15px;
+            text-align: right;
+            max-width: 350px;
+            margin: 15px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .spinner-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .title {
+            font-size: 24px;
+            color: #4A4A4A;
+            text-align: center;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
     </style>
 </head>
 
@@ -987,8 +1061,8 @@
         <div class="label" id="course">メニューをお選びください<span class="required">必須</span></div>
         <div class="info-text">※メニューを選択すると空き状況のカレンダーが表示されます</div>
         <div class="menu-sections">
-            <button type="button" onclick="showMenu('male')">初回の方はこちら</button>
-            <button type="button" onclick="showMenu('female')">2回目以降の方はこちら</button>
+            <button type="button" onclick="showMenu('male')">整体メニュー</button>
+            <button type="button" onclick="showMenu('female')">ホワイトニング</button>
         </div>
 
         <!-- メニュー表示エリア（選択されたメニュー名がここに出る） -->
@@ -998,25 +1072,23 @@
 
         <div id="male" class="menu-section">
             <div class="highlight-background">
-                <span class="highlight-text">◆初回の方はこちら◆</span>
+                <span class="highlight-text">◆整体メニュー◆</span>
             </div>
             <div class="symptoms">
-                <button type="button" onclick="selectSymptom(this, 'treatment1')" data-category="初回の方はこちら" data-price="15000">【初回】ショートコース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment2')" data-category="初回の方はこちら" data-price="15000">【初回】通常コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment3')" data-category="初回の方はこちら" data-price="15000">【初回】ロングコース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment4')" data-category="初回の方はこちら" data-price="15000">お試しホワイトニング-オープン記念・初回無料体験</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment5')" data-category="初回の方はこちら" data-price="15000">お手軽コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment6')" data-category="初回の方はこちら" data-price="15000">特別コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment7')" data-category="初回の方はこちら" data-price="15000">部分可視光線治療のみ限定</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment1')" data-category="整体メニュー" data-price="15000">人気No.1【初回】通常コース(60分)</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment2')" data-category="整体メニュー" data-price="15000">人気No.2【初回】ロングコース(90分)</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment3')" data-category="整体メニュー" data-price="15000">人気No.3【初回】ショートコース(30分)</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment4')" data-category="整体メニュー" data-price="15000">可視光線治療1照射(10分)整体なし</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment5')" data-category="整体メニュー" data-price="15000">可視光線全身同時6照射(30分)</button>
             </div>
             <div class="highlight-background">
                 <span class="highlight-text">オプション</span>
             </div>
             <div class="irradiations">
-                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">部分可視光線治療</button>
-                <div class="info-textmemo">10分/金額500円</div>
+                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">追加可視光線治療1照射にあたり 10分</button>
+                <div class="info-textmemo">10分/金額1650円→990円</div>
                 <button type="button" id="repeatirradiations" onclick="selectirradiations(this)" data-price="15000">全身可視光線治療</button>
-                <div class="info-textmemo">30分/金額4500円税抜</div>
+                <div class="info-textmemo">30分/金額4950円</div>
                 <button type="button" id="sanirradiations" onclick="selectirradiations(this)" data-price="15000">クレンジング＋白ケシ</button>
                 <div class="info-textmemo">10分/金額500円</div>
             </div>
@@ -1024,28 +1096,27 @@
 
         <div id="female" class="menu-section">
             <div class="highlight-background">
-                <span class="highlight-text">◆2回目以降の方はこちら◆</span>
+                <span class="highlight-text">◆ホワイトニング◆</span>
             </div>
             <div class="symptoms">
-                <button type="button" onclick="selectSymptom(this, 'treatment8')" data-category="2回目以降の方はこちら" data-price="15000">お試しホワイトニング-オープン記念・初回無料体験</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment9')" data-category="2回目以降の方はこちら" data-price="15000">お手軽コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment10')" data-category="2回目以降の方はこちら" data-price="15000">特別コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment11')" data-category="2回目以降の方はこちら" data-price="15000">【回数券お持ちの方限定】プラチナホワイトニング</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment12')" data-category="2回目以降の方はこちら" data-price="15000">【リピーター】ショートコース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment13')" data-category="2回目以降の方はこちら" data-price="15000">【リピーター】通常コース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment14')" data-category="2回目以降の方はこちら" data-price="15000">【リピーター】ロングコース</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment15')" data-category="2回目以降の方はこちら" data-price="15000">部分可視光線治療のみ限定</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment6')" data-category="ホワイトニング" data-price="15000">お試しホワイトニング-オープン記念 初回無料体験</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment7')" data-category="ホワイトニング" data-price="15000">お手軽コース(10分×2照射)</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment8')" data-category="ホワイトニング" data-price="15000">特別コース(15分×3照射)</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment9')" data-category="ホワイトニング" data-price="15000">医療提携ホワイトニング都度払い</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment10')" data-category="ホワイトニング" data-price="15000">医療提携ホワイトニング3日券</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment11')" data-category="ホワイトニング" data-price="15000">初回その場でご契約15000円医療提携ホワイトニング5日券</button>
+                <button type="button" onclick="selectSymptom(this, 'treatment12')" data-category="ホワイトニング" data-price="15000">回数券をお持ちの方</button>
             </div>
             <div class="highlight-background">
                 <span class="highlight-text">オプション</span>
             </div>
             <div class="irradiations">
-                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">部分可視光線治療</button>
-                <div class="info-textmemo">10分/500円</div>
+                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">追加可視光線治療1照射にあたり 10分</button>
+                <div class="info-textmemo">10分/金額1650円→990円</div>
                 <button type="button" id="repeatirradiations" onclick="selectirradiations(this)" data-price="15000">全身可視光線治療</button>
-                <div class="info-textmemo">10分/金額900円税抜</div>
+                <div class="info-textmemo">30分/金額4950円</div>
                 <button type="button" id="sanirradiations" onclick="selectirradiations(this)" data-price="15000">クレンジング＋白ケシ</button>
-                <div class="info-textmemo">30分/金額4500円税抜</div>
+                <div class="info-textmemo">10分/金額500円</div>
             </div>
         </div>
 
@@ -1117,7 +1188,7 @@
 
         document.addEventListener('DOMContentLoaded', function () {
             liff.init({
-                liffId: '2005254357-zKma9BZk'
+                liffId: '2007776277-ROpkY0wE'
             }).then(() => {
                 console.log('LIFF初期化成功');
             }).catch((err) => {
@@ -1145,11 +1216,13 @@
         let selectedirradiationsTime = 0; // 訪問回数で選択された時間
 
         let menuTimes = {
-            '【初回】ショートコース': 60,
-            '【初回】通常コース': 90,
-            '【初回】ロングコース': 120,
+            '人気No.3【初回】ショートコース(30分)': 60,
+            '人気No.1【初回】通常コース(60分)': 90,
+            '人気No.2【初回】ロングコース(90分)': 120,
             'お試しホワイトニング-オープン記念・初回無料体験': 120,
             'お手軽コース': 60,
+            '部分可視光線治療1照射(10分)': 10,
+            '全身同時6照射(30分)': 30,
             '特別コース': 90,
             '【回数券お持ちの方限定】プラチナホワイトニング': 90,
             '【リピーター】ショートコース': 30,
@@ -1336,36 +1409,124 @@
             // カレンダーを更新するために取得する日付を渡す
             fetchAvailability(currentDate);
 
+            function createTreatmentContent(title, imageUrl, description, price, time) {
+                return `
+        <div class="treatment-container">
+            <div style="font-size: 18px; font-weight: bold;">${title}</div>
+        </div>
+
+        <div class="treatment-image">
+            <div class="spinner-overlay">
+                <div class="spinner"></div>
+            </div>
+            <img src="${imageUrl}" alt="${title}" style="width: 100%; height: 100%; display: none;" 
+                 onload="this.style.display='block'; this.previousElementSibling.style.display='none';">
+        </div>
+
+        <div class="treatment-description">${description}</div>
+
+        <div class="treatment-price">
+            <span>料金：</span><span>${price}</span><br>
+            <span>所要時間：</span><span>${time}</span>
+        </div>`;
+            }
+
             if (treatmentId === 'treatment1') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：60分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：5,500円税抜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '人気No.1【初回】通常コース(60分)',
+                    'https://www.dropbox.com/scl/fi/71qbof50y32ex4rd8figk/sdasds.png?rlkey=w2sgkxbr7oyt08s03b0xuxfmy&st=hvpfcczc&raw=1',
+                    '首腰のツラさはその日のうちに解消！他院ない施術に電気機器・可視光線療法を組み合わせた独自療法で回復',
+                    '¥8800',
+                    '90分'
+                );
             } else if (treatmentId === 'treatment2') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：90分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：8,000円税抜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '人気No.2【初回】ロングコース(90分)',
+                    'https://www.dropbox.com/scl/fi/qkbaj0uslc2ydatejpo5a/dsczxc.png?rlkey=jvq3f2s24q5igee1t8z15oc41&st=yp7hw1bj&raw=1',
+                    '首肩のツラさはその日のうちに解消！他院にはない施術と電気療法機器の使用・可視光線療法を組み合わせた独自療法で回復',
+                    '¥12650',
+                    '120分'
+                );
             } else if (treatmentId === 'treatment3') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：120分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：11,500円税抜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '人気No.3【初回】ショートコース(30分)',
+                    'https://www.dropbox.com/scl/fi/btv555nn5ozw7mt5ujm4v/xzdwwad.png?rlkey=i7jyx8jr9r3pr2jzjxroi0it0&st=p0b9a31n&raw=1',
+                    '首腰各部位の悩みに合わせた施術！電気機器・可視光線療法を組み合わせた独自療法で回復',
+                    '¥6050',
+                    '30分'
+                );
             } else if (treatmentId === 'treatment4') {
-                treatmentText.innerHTML = ``;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '部分可視光線治療1照射(10分)',
+                    'https://www.dropbox.com/scl/fi/05hcbun6yu76rza0zer12/U74DgkZ2muGYKSo7vTFqfDpdcdU5IqMdgaXQVekhY_9mhUFSKSTqJ0UXpblbO8jJxD5xSXLTT8xHLXnd07htff-Kb2FEMEQSFgyO2Q0yJHLReWY0NUrpGg4n8kFpKMG6Q0mGTKiMiK02azDH-NEk1Q.jpg?rlkey=f7tpksv3kupdfdeeabzuy1p7m&st=go484jt6&raw=1',
+                    '強い腰痛　膝痛の痛みを抑えます。',
+                    '¥1650',
+                    '10分'
+                );
             } else if (treatmentId === 'treatment5') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：60分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：4,800円〜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '全身同時6照射(30分)',
+                    'https://www.dropbox.com/scl/fi/r7avmzxfgfwq4myqua0lt/dffdsfs.png?rlkey=fzl9868strc98vi3vrcqxj5ps&st=b4qcjw6l&raw=1',
+                    '全身の肌に直接、照射します。血流を良くし治癒力を高めます。',
+                    '¥4950',
+                    '30分'
+                );
             } else if (treatmentId === 'treatment6') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：30分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：7,500円〜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    'お試しホワイトニング-オープン記念 初回無料体験',
+                    'https://www.dropbox.com/scl/fi/0b38t2mdikif1f7o08ny3/.jpg?rlkey=552lj6lx1dv4qmbmdpj0pig9u&st=8nr3ht9g&raw=1',
+                    '体験後に口コミ入力&次回ご予約&お会計をしていただける方は、8分×2回照射を無料でお試しできます♪※サロン用ジェル、セルフでの施術。',
+                    '￥0',
+                    '100分'
+                );
             } else if (treatmentId === 'treatment7') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：10分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：1500円税抜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    'お手軽コース(10分×2照射)',
+                    'https://www.dropbox.com/scl/fi/id6re8upqiap246vmk8wj/10-2.jpg?rlkey=08csv7nxsqq7alk6vme88iex0&st=ebizzyri&raw=1',
+                    'お手軽コースで完璧な美白に最短で♪',
+                    '￥4,800円〜',
+                    '30分'
+                );
             } else if (treatmentId === 'treatment8') {
-                treatmentText.innerHTML = ``;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '特別コース(15分×3照射)',
+                    'https://www.dropbox.com/scl/fi/2tzpj9b5gf1seo2uynnp3/15-3.png?rlkey=otujlkbmhdwmqi8voyceskg3g&st=8w83k6fx&raw=1',
+                    '導入キャンペーン中！お得価格で利用いただけます。回数を重ねることで本来の白さになります。',
+                    '￥7,500円〜',
+                    '60分'
+                );
             } else if (treatmentId === 'treatment9') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：15分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：4,800円〜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '医療提携ホワイトニング都度払い',
+                    'https://www.dropbox.com/scl/fi/l6jh2kqhocbdkc0grkk9f/.png?rlkey=66zsex6o4z8dotcgpq5zmfbns&st=in9fz91s&raw=1',
+                    '2回目以降　都度払いでのご来店に利用ください。※ジェルをお持ちでない方は別途必要ですので問い合わせいただけばご案内いたします。※キャンペーン中！超お得回数券もご利用ください',
+                    '¥7700',
+                    '90分'
+                );
             } else if (treatmentId === 'treatment10') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：90分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：7,500円〜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '医療提携ホワイトニング3日券',
+                    'https://www.dropbox.com/scl/fi/vuo1enb3ck5kaysdq2j74/3.png?rlkey=y55xiiusv3t8cuafnsmzbsvsp&st=fvs0kxwk&raw=1',
+                    '笑った時に美しいと思われる歯になりたい方におすすめ',
+                    '¥18000',
+                    '90分'
+                );
             } else if (treatmentId === 'treatment11') {
-                treatmentText.innerHTML = ``;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '初回その場でご契約15000円医療提携ホワイトニング5日券',
+                    'https://www.dropbox.com/scl/fi/fb97pof2riz6tu3j4z6dg/15000-5.png?rlkey=ew1b3092p9uu1ohvj8a9rcr9o&st=zfe0xg9t&raw=1',
+                    '有名人のようなキラキラな歯になりたい方におすすめ',
+                    '¥25000',
+                    '90分'
+                );
             } else if (treatmentId === 'treatment12') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：30分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：4,000円税抜</strong></div>`;
-            } else if (treatmentId === 'treatment13') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：60分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：6,500円税抜</strong></div>`;
-            } else if (treatmentId === 'treatment14') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：90分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：10,000円税抜</strong></div>`;
-            } else if (treatmentId === 'treatment15') {
-                treatmentText.innerHTML = `<div style="text-align: left;"><strong>所要時間：10分</strong><br>※症状によりお時間が前後する場合がございます</div><div style="text-align: right;"><strong>料金：1500円税抜</strong></div>`;
+                treatmentText.innerHTML = createTreatmentContent(
+                    '回数券をお持ちの方',
+                    'https://www.dropbox.com/scl/fi/vc5v5emk4ervw88dtdk79/.png?rlkey=j3jzzn4ta84hdo8w4vozggto6&st=xib32n46&raw=1',
+                    '※こちらは回数券をお持ちの方',
+                    '',
+                    '90分'
+                );
             } else {
                 treatmentText.innerHTML = '';
             }
@@ -1396,37 +1557,43 @@
             updateDisplayInfo();
         }
 
-        function removeSymptom(button) {
-            const category = button.getAttribute('data-category');
-            const name = button.getAttribute('data-name');
+function removeSymptom(button) {
+    const category = button.getAttribute('data-category');
+    const name = button.getAttribute('data-name');
 
-            // active を外す
-            const buttons = document.querySelectorAll('.symptoms button');
-            buttons.forEach(btn => {
-                if (btn.textContent === name && btn.getAttribute('data-category') === category) {
-                    btn.classList.remove('active');
-                }
-            });
-
-            // selectedSymptom から削除
-            selectedSymptom = selectedSymptom.filter(item => !(item.category === category && item.name === name));
-
-            // 時間と価格を再計算
-            selectedMenuTime = 0;
-            menuPrice = 0;
-            selectedSymptom.forEach(item => {
-                selectedMenuTime += menuTimes[item.name] || 0;
-                const btn = [...document.querySelectorAll('.symptoms button')].find(
-                    b => b.textContent === item.name && b.getAttribute('data-category') === item.category
-                );
-                if (btn) {
-                    menuPrice += parseInt(btn.getAttribute('data-price'), 10) || 0;
-                }
-            });
-
-            updateSelectedMenusDisplay();
-            updateDisplayInfo();
+    // active を外す
+    const buttons = document.querySelectorAll('.symptoms button');
+    buttons.forEach(btn => {
+        if (btn.textContent === name && btn.getAttribute('data-category') === category) {
+            btn.classList.remove('active');
         }
+    });
+
+    // selectedSymptom から削除
+    selectedSymptom = selectedSymptom.filter(item => !(item.category === category && item.name === name));
+
+    // 時間と価格を再計算
+    selectedMenuTime = 0;
+    menuPrice = 0;
+    selectedSymptom.forEach(item => {
+        selectedMenuTime += menuTimes[item.name] || 0;
+        const btn = [...document.querySelectorAll('.symptoms button')].find(
+            b => b.textContent === item.name && b.getAttribute('data-category') === item.category
+        );
+        if (btn) {
+            menuPrice += parseInt(btn.getAttribute('data-price'), 10) || 0;
+        }
+    });
+
+    updateSelectedMenusDisplay();
+    updateDisplayInfo();
+
+    // 👇ここを追加（treatment-text非表示処理）
+    const treatmentText = document.getElementById("treatment-text");
+    if (selectedSymptom.length === 0 && treatmentText) {
+        treatmentText.style.display = 'none';
+    }
+}
 
         function updateSelectedMenusDisplay() {
             const selectedMenusDisplay = document.getElementById("selected-menus-display");
@@ -1651,7 +1818,7 @@
                 return;
             }
 
-            const url = 'https://script.google.com/macros/s/AKfycbwCxnJaxGZ46c3TnnesuZcD_zuxuVoSHoDHo5MxkRzChcK5vZDwBs4HstzkXO-KLyuDYA/exec' +
+            const url = 'https://script.google.com/macros/s/AKfycbzQHD-N6LFHChIAcYw0pN7BvMY18WnVskzJ5rCf5Z_SpjJg6-S4h3bfX5tpuc05DTVcPw/exec' +
                 `?startTime=${startTime.toISOString()}&endTime=${endTime.toISOString()}`;
 
             try {
