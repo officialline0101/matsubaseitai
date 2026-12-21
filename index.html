@@ -15,7 +15,7 @@
             /* さらに右へ */
             top: 80%;
             /* 画面中央に固定 */
-            transform: translateY(-50%) translateX(13px);
+            transform: translateY(-50%) translateX(10px);
             /* 中央配置と右ずらし */
             background: #00b08b;
             display: flex;
@@ -54,7 +54,7 @@
             font-size: 24px;
             /* 矢印をさらに大きく */
             position: absolute;
-            left: -0px;
+            left: 2px;
             /* 左端に寄せる */
             top: 13px;
             /* さらに下へ */
@@ -82,7 +82,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: #e7e7e7;
+            background-color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -104,15 +104,15 @@
         }
 
         h1 {
-            background: linear-gradient(135deg, #00b08b, #006650);
+            background: linear-gradient(135deg, #00b08b, #00b08b);
             color: white;
             padding: 20px;
-            border-radius: 0 15px 0px 45px;
+            border-radius: 0 0px 0px 0px;
             text-align: center;
             display: block;
             margin: -20px -15px 20px -15px;
             font-size: 26px;
-            font-weight: 600;
+            font-weight: 100;
             box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.05);
             position: relative;
             overflow: hidden;
@@ -120,36 +120,58 @@
 
         .label {
             display: block;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
             padding: 3px;
-            font-weight: 600;
+            font-weight: 400;
             background-color: #00b08b;
-            color: white;
-            border-radius: 6px;
+            color: #ffffff;
+            border-radius: 0px;
             font-size: 18px;
             text-align: center;
-            /* 中央揃え */
             text-indent: 20px;
-            /* テキストを右に20pxずらす */
             position: relative;
             overflow: hidden;
+            border-top: 1px solid black;
+            /* 上の線 */
+            border-bottom: 1px solid black;
+            /* 下の線 */
         }
 
-        .labelContent {
+        .labeltyuuou {
             display: block;
-            margin-top: 10px;
-            /* ← これを追加 */
-            margin-bottom: 10px;
+            margin-bottom: 20px;
             padding: 3px;
-            font-weight: 600;
             background-color: #00b08b;
-            color: white;
-            border-radius: 6px;
+            color: #ffffff;
+            border-radius: 0px;
             font-size: 18px;
             text-align: center;
             text-indent: 0px;
             position: relative;
             overflow: hidden;
+            border-top: 1px solid black;
+            /* 上の線 */
+            border-bottom: 1px solid black;
+            /* 下の線 */
+        }
+
+        .labelContent {
+            display: block;
+            margin-bottom: 10px;
+            padding: 3px;
+            font-weight: 400;
+            background-color: #ffffff;
+            color: rgb(20, 20, 20);
+            border-radius: 0px;
+            font-size: 18px;
+            text-align: center;
+            text-indent: 0px;
+            position: relative;
+            overflow: hidden;
+            border-top: 1px solid black;
+            /* 上の線 */
+            border-bottom: 1px solid black;
+            /* 下の線 */
         }
 
         /* 必須マークのスタイル */
@@ -177,12 +199,17 @@
         textarea {
             width: 100%;
             padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid #555555;
+            border-radius: 3px;
             box-sizing: border-box;
             font-size: 16px;
             transition: all 0.3s;
+
+            /* 以下を追加 */
+            position: relative;
+            top: -5px;
+            /* ← 上に5pxずらす（数値調整OK） */
         }
 
         .visit-buttons,
@@ -190,18 +217,22 @@
         .menu-sections,
         .irradiations {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
+            /* 縦並びにする */
             gap: 10px;
             margin-bottom: 20px;
+            width: 100%;
+            /* 親を横いっぱいに */
         }
 
         .visit-buttons button,
         .symptoms button,
         .menu-sections button,
         .irradiations button {
-            flex: 1;
+            width: 100%;
+            /* ボタンを横いっぱいに広げる */
             padding: 10px;
-            border: 1px solid #ccc;
+            border: 1px solid #2e2e2e;
             border-radius: 4px;
             background-color: #f7f7f7;
             cursor: pointer;
@@ -214,9 +245,50 @@
         .symptoms button.active,
         .menu-sections button.active,
         .irradiations button.active {
-            background-color: #444;
-            color: #fff;
+            background-color: #ffffff;
+            color: #141414;
         }
+
+        .menu-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            /* コンテナ内のボタン同士の間隔を広げる */
+            margin-bottom: 10px;
+            /* セクション自体の下余白も広げる */
+            width: 100%;
+        }
+
+        .menu-sections button {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #2e2e2e;
+            border-radius: 4px;
+            background-color: #f7f7f7;
+            cursor: pointer;
+            box-sizing: border-box;
+            text-align: center;
+            white-space: nowrap;
+            margin-bottom: 10px;
+            /* 各ボタンの下に余白 */
+        }
+
+        .menu-sections button:last-child {
+            margin-bottom: 0;
+            /* 最後のボタンだけ余白を消す */
+        }
+
+        .menu-sections button.active {
+            background-color: #ffffff;
+            color: #141414;
+            border: 2px solid #141414;
+            /* アクティブは少し強調 */
+            margin-top: 5px;
+            /* 上に余白を追加して区切り感を出す */
+            margin-bottom: 15px;
+            /* 下も広げる */
+        }
+
 
         .date-inputs input[type="datetime-local"] {
             width: calc(100% - 22px);
@@ -276,7 +348,7 @@
             width: auto;
             /* 通常のセルは自動調整 */
             box-sizing: border-box;
-            border: 2px solid #696969;
+            border: 1px solid #1a1a1a;
         }
 
         .calendar th:first-child,
@@ -296,7 +368,7 @@
         }
 
         .calendar td.selected {
-            background-color: #00b08b;
+            background-color: #3e3f41;
             color: #fff;
         }
 
@@ -310,9 +382,10 @@
 
         .week-button {
             padding: 10px 20px;
-            background-color: #444444;
-            color: #fff;
-            border: none;
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid black;
+            /* ← 外枠を黒1pxに設定 */
             border-radius: 4px;
             cursor: pointer;
             transition: background-color 0.3s ease, transform 0.2s ease;
@@ -320,7 +393,7 @@
         }
 
         .week-button:hover {
-            background-color: #444444;
+            background-color: #ffffff;
             transform: scale(1.15);
             /* ドーン！ってくらい拡大🔥 */
         }
@@ -340,15 +413,18 @@
 
         .month-button {
             padding: 10px 20px;
-            background-color: #444;
-            color: #fff;
-            border: none;
+            background-color: #ffffff;
+            color: #222222;
+            border: 1px solid black;
+            /* ← 外枠を黒1pxに設定 */
             border-radius: 4px;
             cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            transform-origin: center center;
         }
 
         .month-button:hover {
-            background-color: #444444;
+            background-color: #ffffff;
             transform: scale(1.15);
             /* ドーン！ってくらい拡大🔥 */
         }
@@ -360,8 +436,8 @@
 
         .current-month {
             font-size: 16px;
-            font-weight: bold;
-            color: #444;
+            font-weight: 300;
+            color: #3e3f41;
             margin-top: 20px;
             /* 下にずらす */
             display: inline-block;
@@ -449,10 +525,19 @@
         }
 
         #treatment-text {
-            background-color: #eef9f5;
-            padding: 10px;
-            border-radius: 4px;
-            margin-top: 1px;
+            background-color: #f9f9f9;
+            padding: 16px 20px;
+            border: 1px solid #000000;
+            border-top: none;
+            /* ← 上の横線を非表示 */
+            border-radius: 0 0 3px 3px;
+            /* ← 上の角の丸みをなくして自然に */
+            margin-top: -13px;
+            /* ← 少し上に詰める（12px → 4px） */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            font-size: 15px;
+            line-height: 1.6;
+            color: #000000;
         }
 
         .highlight-background {
@@ -466,13 +551,6 @@
             /* コンテナ内の要素を中央に配置 */
         }
 
-        .highlight-text {
-            display: block;
-            font-weight: bold;
-            text-align: center;
-            /* テキストを中央揃えにする */
-        }
-
         .red-circle {
             color: red;
             /* 赤色に設定 */
@@ -484,30 +562,63 @@
         }
 
         .info-text {
-            margin-top: 20px;
-            /* 上の余白 */
-            margin-bottom: 10px;
-            /* 下に白い隙間を追加 */
+            position: relative;
+            /* ← 上下移動を有効にする */
+            top: -20px;
+            /* ← 上に8pxずらす（数値調整可） */
+            margin-top: 0;
+            /* ← 上のマージンは0にしておくと自然 */
+            margin-bottom: 0px;
             font-size: 13px;
             color: #000000;
             line-height: 1.5;
             text-align: center;
             word-wrap: break-word;
-            background-color: #eef9f5;
-            /* 青っぽい背景色を追加 */
-            padding: 10px;
-            border-radius: 4px;
+            background-color: #f3f3f3;
+            padding: 0px;
+            border-radius: 0 0 4px 4px;
+            border: 1px solid black;
+            border-top: none;
         }
 
-        /* 携帯端末向けのレスポンシブデザイン */
+        /* スマホ対応 */
         @media (max-width: 768px) {
             .info-text {
                 font-size: 11.5px;
-                /* スマホでは少し小さく */
-                margin-top: 10px;
-                /* 上下のマージンを調整 */
+                top: -20px;
+                /* ← モバイルでは少し控えめに上にずらす */
                 line-height: 2.0;
-                /* テキストの高さ調整 */
+            }
+        }
+
+        .info-textmenu {
+            position: relative;
+            /* ← 上下移動を有効にする */
+            top: -13px;
+            /* ← 上に8pxずらす（数値調整可） */
+            margin-top: 0;
+            /* ← 上のマージンは0にしておくと自然 */
+            margin-bottom: 0px;
+            font-size: 13px;
+            color: #000000;
+            line-height: 1.5;
+            text-align: center;
+            word-wrap: break-word;
+            background-color: #ffffff;
+            padding: 0px;
+            border-radius: 0 0 4px 4px;
+            border: 1px solid black;
+            border-top: 1px solid black;
+            /* ← 上に横線を追加 */
+        }
+
+        /* スマホ対応 */
+        @media (max-width: 768px) {
+            .info-textmenu {
+                font-size: 11.5px;
+                top: -13px;
+                /* ← モバイルでは少し控えめに上にずらす */
+                line-height: 2.0;
             }
         }
 
@@ -523,9 +634,9 @@
             width: 100%;
             padding: 10px;
             margin-bottom: 10px;
-            border: 1px solid #ccc;
+            border: 1px solid #000000;
             border-radius: 4px;
-            background-color: #f7f7f7;
+            background-color: #ffffff;
             cursor: pointer;
             box-sizing: border-box;
             text-align: center;
@@ -534,8 +645,8 @@
 
         .symptoms button.active,
         .options button.active {
-            background-color: #444;
-            color: #fff;
+            background-color: #ffffff;
+            color: #000000;
         }
 
         .highlight-background {
@@ -560,18 +671,11 @@
             /* ボタンを縦並びに */
         }
 
-        .highlight-text {
-            font-weight: bold;
-            display: inline-block;
-            color: #fff;
-            /* オプションテキストの色 */
-        }
-
         .info-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin: -5px 0;
+            margin: -6px 0;
         }
 
         hr {
@@ -579,25 +683,25 @@
         }
 
         .edit-button {
-            background-color: #ff6b6b;
-            color: #fff;
-            border: none;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border: 1px solid black;
+            /* ← 外枠を黒1pxに設定 */
             border-radius: 5px;
             padding: 5px 10px;
             cursor: pointer;
             transition: background-color 0.3s;
             white-space: nowrap;
             /* 改行を防ぐ */
-            width: 80px;
-            /* 横幅を固定 */
+            width: auto;
             text-align: center;
-            /* テキストを中央揃え */
         }
 
         .edit-button:hover {
-            background-color: #ff4f4f;
+            background-color: #00b08b;
+            color: #ffffff;
+            /* ← 黒背景に合わせて文字色を白にすると視認性が上がります（任意） */
         }
-
 
         /* 100点の予約フォームCSS */
 
@@ -612,7 +716,7 @@
             padding: 12px;
             border: none;
             border-radius: 6px;
-            background-color: #00b08b;
+            background-color: #3e3f41;
             color: #000000;
             font-size: 16px;
             cursor: pointer;
@@ -628,11 +732,13 @@
             width: 100%;
             padding: 15px;
             font-size: 18px;
-            background-color: #dc3545;
+            background-color: #00b08b;
+            margin-top: 12px;
+            /* ← ここで下方向にずらす */
         }
 
         .submit-button:hover {
-            background-color: #c82333;
+            background-color: #00b08b;
         }
 
         @media (max-width: 768px) {
@@ -651,9 +757,11 @@
         }
 
         button.active {
-            outline: 2px solid #696969;
+            outline: 1px solid #2b2b2b;
             /* ここで枠線を指定 */
             outline-offset: 2px;
+            /* 外側に色を追加 */
+            box-shadow: 0 0 0 3px #00b08b
         }
 
         /* 必須マークのスタイル */
@@ -681,7 +789,7 @@
             left: 50%;
             transform: translate(-50%, -10px);
             /* Y方向に上げる */
-            background-color: #00b08b;
+            background-color: #3e3f41;
             color: #fff;
             padding: 3px 12px;
             /* ボックスのパディングを縮小 */
@@ -689,7 +797,7 @@
             /* 角の丸みを少し減少 */
             font-size: 1.4rem;
             /* フォントサイズを小さく */
-            font-weight: bold;
+            font-weight: 300;
             box-shadow: 0 2px 6px rgba(47, 103, 167, 0.2);
             /* 影も控えめに */
         }
@@ -729,6 +837,28 @@
             margin-top: 30px;
         }
 
+        .repeat-booking-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        #repeatBookingButton {
+            background-color: #f7f7f7;
+            color: #000000;
+            border: 1px solid #000000;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        #repeatBookingButton:hover {
+            background-color: #f1f1f1;
+            color: #000000;
+        }
+
         #selected-menus-display .menu-items-wrapper {
             display: flex;
             flex-direction: column;
@@ -742,7 +872,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background-color: #e0fff8;
+            background-color: #97ac66;
             padding: 12px 16px;
             border-radius: 10px;
             font-size: 15px;
@@ -761,23 +891,21 @@
         #selected-menus-display::before {
             content: "選択中のメニュー（最大3つまで）";
             display: block;
-            /* blockに変更して横幅いっぱいに */
             width: 100%;
-            /* 親要素に合わせて横幅を指定 */
             font-size: 16px;
-            font-weight: bold;
-            padding: 12px 16px;
-            background-color: #00b08b;
-            color: #ffffff;
-            border: 1px solid #c8e6c9;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            font-weight: 100;
+            /* ← 細いフォント（最小値は100） */
+            padding: 4px 16px;
+            background-color: #ffffff;
+            color: #0a0a0a;
+            border: 3px solid #0a0a0a;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(255, 255, 255, 0.05);
             margin-bottom: 16px;
             text-align: center;
-            /* テキストを中央に */
             box-sizing: border-box;
-            /* padding含めて100%幅に */
         }
+
 
         #selected-menus-display .menu-items-wrapper {
             display: flex;
@@ -791,8 +919,8 @@
             align-items: center;
             justify-content: space-between;
             max-width: 100%;
-            background-color: #e0fff8;
-            padding: 8px 12px;
+            background-color: #ececec;
+            padding: 1px 12px;
             border-radius: 20px;
             font-size: 14px;
             line-height: 1.5;
@@ -801,10 +929,11 @@
             transition: background-color 0.3s;
             flex: 1 1 auto;
             min-width: 200px;
-        }
 
-        #selected-menus-display .menu-item:hover {
-            background-color: #e0fff8;
+            /* ここを追加 */
+            position: relative;
+            top: -10px;
+            /* ← 好きな値に調整 */
         }
 
         #selected-menus-display .menu-item span {
@@ -919,120 +1048,190 @@
             /* ホバー時に少し濃く */
         }
 
-        .info-textmemo {
-            margin-top: 0px;
-            /* 上の余白 */
-            margin-bottom: 0px;
-            /* 下に白い隙間を追加 */
-            font-size: 16px;
-            /* 見やすいサイズに調整 */
-            color: #000000;
-            line-height: 1.6;
-            /* 行間を少し広げる */
-            text-align: center;
-            word-wrap: break-word;
-            background-color: #eef9f5;
-            /* 青っぽい背景色を追加 */
-            padding: 12px;
-            /* 余白もやや広げて読みやすく */
+        .info-text {
+            display: none;
+            /* 最初は非表示 */
+        }
+
+:root {
+  --ink:#111;
+  --ink-muted:#666;
+  --line:#111;
+  --hairline:#f2f2f2;
+  --card:#fff;
+  --radius:16px;
+}
+
+/* 画像エリア（黒線を削除） */
+.treatment-image {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin: 0px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  /* border: 1.5px solid var(--line); ←削除 */
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+}
+.treatment-image img {
+  width: 100%;
+  display: none;
+  border-radius: 0;
+}
+
+/* 詳細・料金セクション */
+.treatment-description, 
+.treatment-price {
+  position: relative;
+  margin-top: 20px;
+  padding: 18px 0;   /* ← 左右の余白を削って横幅を広く */
+  background: #fff;
+  border-top: 2.5px solid var(--line);
+  border-bottom: 0;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 1.6;
+  color: #222;
+
+  width: 100%;       /* ← 親要素いっぱいに広げる */
+  max-width: none;   /* ← 幅制限がかかっていた場合に解除 */
+  box-sizing: border-box; /* ← パディング含めて横幅計算 */
+}
+
+/* 見出しラベル */
+.treatment-description::before,
+.treatment-price::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 14px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--ink);
+  background: #fff;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+}
+.treatment-description::before { content: "詳細"; }
+.treatment-price::before { content: "料金"; }
+
+
+
+/* 強調 */
+.treatment-price strong {
+  font-size: 20px;  /* 料金だけ大きめ */
+  font-weight: 900;
+}
+.treatment-price span {
+  color: var(--ink-muted);
+}
+
+/* 重複文言を非表示 */
+.treatment-price > span:first-child {
+  display: none;
+}
+
+/* 画面が広い時 */
+@media (min-width: 720px){
+  .treatment-title { font-size: 26px; }
+  .treatment-price strong { font-size: 26px; }
+}
+        /* ===== 2026年12月 メニュー改定で追加 ===== */
+        .symptoms button,
+        .menu-sections button,
+        .irradiations button {
+            white-space: normal;
+            line-height: 1.4;
+            color: #141414;
+        }
+
+        .category-note {
+            background-color: #f3faf8;
+            border: 1px solid #00b08b;
             border-radius: 4px;
-            width: 100%;
-            /* 横幅を横一杯に */
-            box-sizing: border-box;
-            /* パディング含めて横一杯に */
+            padding: 10px 12px;
+            margin: -8px 0 16px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #222;
         }
 
-        /* 携帯端末向けのレスポンシブデザイン */
-        @media (max-width: 768px) {
-            .info-textmemo {
-                font-size: 14px;
-                /* スマホでも見やすいサイズに調整 */
-                margin-top: 0px;
-                /* 上下のマージンを調整 */
-                line-height: 1.1;
-                /* 行間を少し広げて読みやすく */
-                width: 100%;
-                /* 横幅を横一杯に */
-                box-sizing: border-box;
-                /* パディング含めて横一杯に */
-            }
+        .category-note .cn-title {
+            font-weight: 700;
+            margin-top: 6px;
         }
 
-        .treatment-container {
-            text-align: center;
-            padding: 10px;
-            background-color: #ffffff;
-            color: #333;
-            border-radius: 8px;
-            border: 1px solid #ff8ca7;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-            max-width: 350px;
-            margin: auto;
+        .info-textmenu {
+            padding: 6px 8px;
+            line-height: 1.6;
         }
 
-        .treatment-image {
-            text-align: center;
-            margin-top: 15px;
+        .info-textmenu .opt-price {
+            font-weight: 700;
+        }
+
+        .treatment-cond,
+        .treatment-time {
             position: relative;
-            width: 100%;
-            max-width: 300px;
-            height: 180px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #ff8ca7;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            margin: 15px auto;
-        }
-
-        .treatment-description {
-            margin-top: 15px;
-            padding: 15px;
-            background-color: #fafafa;
-            color: #555;
-            border-radius: 8px;
-            border: 1px solid #ff8ca7;
-            font-size: 14px;
-            line-height: 1.5;
-            text-align: left;
-            max-width: 350px;
-            margin: 15px auto;
-        }
-
-        .treatment-price {
-            margin-top: 15px;
-            padding: 10px;
+            margin-top: 20px;
+            padding: 18px 0;
             background: #fff;
-            color: #333;
-            border-radius: 8px;
-            border: 1px solid #ff8ca7;
-            font-weight: bold;
-            font-size: 15px;
-            text-align: right;
-            max-width: 350px;
-            margin: 15px auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 10px;
+            border-top: 2.5px solid var(--line);
+            line-height: 1.6;
+            color: #222;
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        .spinner-overlay {
+        .treatment-cond::before,
+        .treatment-time::before {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
+            top: -18px;
+            left: 14px;
+            padding: 4px 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: .06em;
+            color: var(--ink);
+            background: #fff;
+            border: 1.5px solid var(--line);
+            border-radius: 999px;
         }
 
-        .title {
-            font-size: 24px;
-            color: #4A4A4A;
-            text-align: center;
-            margin-bottom: 20px;
-            line-height: 1.2;
+        .treatment-cond::before { content: "ご利用条件"; }
+        .treatment-time::before { content: "所要時間"; }
+
+        .treatment-time strong { font-size: 18px; font-weight: 800; }
+
+        .price-breakdown {
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #999;
         }
+
+        .price-breakdown .pb-title { font-weight: 700; }
+        .price-breakdown .pb-head { font-weight: 700; margin-top: 6px; }
+
+        .price-line { margin: 2px 0; }
+        .treatment-price .price-line strong { font-size: 22px; }
+        .treatment-price .price-line.sub strong { font-size: 16px; font-weight: 700; }
+
+        .summary-breakdown {
+            font-size: 12.5px;
+            color: #555;
+            line-height: 1.6;
+        }
+
     </style>
 </head>
+
 
 <body>
     <!-- 右側の追従ナビ -->
@@ -1044,8 +1243,7 @@
     </div>
 
     <div class="container">
-        <h1>松葉整体・ホワイトニング<br>SELF DUCKスマイル館<br>予約フォーム
-        </h1>
+        <h1 class="title">松葉整体・ホワイトニング<br>予約フォーム</h1>
         <div class="label">お客様名<span class="required">必須</span></div>
         <input type="text" id="name" placeholder="お名前を入力してください" oninput="saveInput('name')">
 
@@ -1054,15 +1252,19 @@
 
         <div class="label">ご来店回数<span class="required">必須</span></div>
         <div class="visit-buttons">
-            <button type="button" id="firstVisit" onclick="selectVisit(this)">1回目</button>
+            <button type="button" id="firstVisit" onclick="selectVisit(this)">初回</button>
             <button type="button" id="repeatVisit" onclick="selectVisit(this)">2回目以降</button>
         </div>
 
         <div class="label" id="course">メニューをお選びください<span class="required">必須</span></div>
-        <div class="info-text">※メニューを選択すると空き状況のカレンダーが表示されます</div>
-        <div class="menu-sections">
-            <button type="button" onclick="showMenu('male')">整体メニュー</button>
-            <button type="button" onclick="showMenu('female')">ホワイトニング</button>
+        <div class="info-text">※メニューを選択すると<br>空き状況のカレンダーが表示されます</div>
+        <div class="menu-sections" id="menuSections">
+            <button type="button" data-visit="初回" onclick="showMenu('seitaiFirst')">整体メニュー</button>
+            <button type="button" data-visit="初回" onclick="showMenu('kashiFirst')">可視光線治療</button>
+            <button type="button" data-visit="初回" onclick="showMenu('whiteFirst')">ホワイトニング</button>
+            <button type="button" data-visit="2回目以降" onclick="showMenu('seitaiRepeat')">整体メニュー</button>
+            <button type="button" data-visit="2回目以降" onclick="showMenu('kashiRepeat')">可視光線治療</button>
+            <button type="button" data-visit="2回目以降" onclick="showMenu('whiteRepeat')">ホワイトニング</button>
         </div>
 
         <!-- メニュー表示エリア（選択されたメニュー名がここに出る） -->
@@ -1070,55 +1272,8 @@
 
         <div id="treatment-text" style="display: none; margin-bottom: 10px;"></div>
 
-        <div id="male" class="menu-section">
-            <div class="highlight-background">
-                <span class="highlight-text">◆整体メニュー◆</span>
-            </div>
-            <div class="symptoms">
-                <button type="button" onclick="selectSymptom(this, 'treatment1')" data-category="整体メニュー" data-price="15000">人気No.1【初回】通常コース(60分)</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment2')" data-category="整体メニュー" data-price="15000">人気No.2【初回】ロングコース(90分)</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment3')" data-category="整体メニュー" data-price="15000">人気No.3【初回】ショートコース(30分)</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment4')" data-category="整体メニュー" data-price="15000">可視光線治療1照射(10分)整体なし</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment5')" data-category="整体メニュー" data-price="15000">可視光線全身同時6照射(30分)</button>
-            </div>
-            <div class="highlight-background">
-                <span class="highlight-text">オプション</span>
-            </div>
-            <div class="irradiations">
-                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">追加可視光線治療1照射にあたり 10分</button>
-                <div class="info-textmemo">10分/金額1650円→990円</div>
-                <button type="button" id="repeatirradiations" onclick="selectirradiations(this)" data-price="15000">全身可視光線治療</button>
-                <div class="info-textmemo">30分/金額4950円</div>
-                <button type="button" id="sanirradiations" onclick="selectirradiations(this)" data-price="15000">クレンジング＋白ケシ</button>
-                <div class="info-textmemo">10分/金額500円</div>
-            </div>
-        </div>
-
-        <div id="female" class="menu-section">
-            <div class="highlight-background">
-                <span class="highlight-text">◆ホワイトニング◆</span>
-            </div>
-            <div class="symptoms">
-                <button type="button" onclick="selectSymptom(this, 'treatment6')" data-category="ホワイトニング" data-price="15000">お試しホワイトニング-オープン記念 初回無料体験</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment7')" data-category="ホワイトニング" data-price="15000">お手軽コース(10分×2照射)</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment8')" data-category="ホワイトニング" data-price="15000">特別コース(15分×3照射)</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment9')" data-category="ホワイトニング" data-price="15000">医療提携ホワイトニング都度払い</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment10')" data-category="ホワイトニング" data-price="15000">医療提携ホワイトニング3日券</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment11')" data-category="ホワイトニング" data-price="15000">初回その場でご契約15000円医療提携ホワイトニング5日券</button>
-                <button type="button" onclick="selectSymptom(this, 'treatment12')" data-category="ホワイトニング" data-price="15000">回数券をお持ちの方</button>
-            </div>
-            <div class="highlight-background">
-                <span class="highlight-text">オプション</span>
-            </div>
-            <div class="irradiations">
-                <button type="button" id="firstirradiations" onclick="selectirradiations(this)" data-price="15000">追加可視光線治療1照射にあたり 10分</button>
-                <div class="info-textmemo">10分/金額1650円→990円</div>
-                <button type="button" id="repeatirradiations" onclick="selectirradiations(this)" data-price="15000">全身可視光線治療</button>
-                <div class="info-textmemo">30分/金額4950円</div>
-                <button type="button" id="sanirradiations" onclick="selectirradiations(this)" data-price="15000">クレンジング＋白ケシ</button>
-                <div class="info-textmemo">10分/金額500円</div>
-            </div>
-        </div>
+        <!-- 各メニューセクションは下部スクリプトの MENUS / OPTIONS / SECTIONS から生成されます -->
+        <div id="menuSectionContainer"></div>
 
         <div class="label">希望日時<span class="required">必須</span></div>
         <div class="calendar-container">
@@ -1175,20 +1330,25 @@
 
     <script src="https://static.line-scdn.net/liff/edge/2.1/sdk.js"></script>
     <script>
+        // ===== 状態 =====
         let visitCount = '';
-        let selectedMenu = '';
-        let selectedSymptom = [];  // 配列として定義
+        let selectedSymptom = [];   // 選択中のメインメニュー [{id, category, name, price, time, note}]
+        let selectedOptions = [];   // 選択中の追加メニュー [{id, name, price, time}]
         let selectedFullDate = '';
         let currentDate = new Date();
         let availabilityCache = {};
-        let irradiationsCount = ''; <!-- 選択された症状を格納する変数 -->
-        let totalAmount = 0; // 合計金額を格納する変数
-        let menuPrice = 0; // メニューの価格
-        let optionsPrice = 0; // オプションの合計価格
+        let irradiationsCount = ''; // 選択中の追加メニュー名（表示用）
+        let totalAmount = 0;        // 合計金額
+        let menuPrice = 0;          // メインメニューの合計（初見料を含む）
+        let optionsPrice = 0;       // 追加メニューの合計
+        let selectedMenuTime = 0;   // メインメニューの所要時間（初回カウンセリングを含む）
+        let selectedirradiationsTime = 0; // 追加メニューの所要時間
+        let selectedVisitTime = 0;  // 互換用（常に0。初回の時間は selectedMenuTime に含める）
+        let shokenApplied = false;  // 初見料が加算されているか
 
         document.addEventListener('DOMContentLoaded', function () {
             liff.init({
-                liffId: '2007776277-ROpkY0wE'
+                liffId: '2005254357-zKma9BZk'
             }).then(() => {
                 console.log('LIFF初期化成功');
             }).catch((err) => {
@@ -1198,40 +1358,361 @@
             fetchAvailability(currentDate);
         });
 
-        // 訪問回数ごとの時間設定 (例：初めて=20分、2回目以降=15分)
-        let visitTimes = {
-            '1回目': 0,
-            '2回目以降': 0
+        // =====================================================================
+        // メニュー設定（2026年12月 メニュー構築・修正依頼書の内容）
+        //  ※料金・所要時間を変えるときは、この MENUS / OPTIONS と
+        //    「予約システムのgas.gs」の MENU_MINUTES / OPTION_MINUTES を両方直してください。
+        // =====================================================================
+        const SHOKEN_FEE = 1650;  // 初見料（当店が初めての方のみ。1回の予約で1回分だけ加算）
+        const SHOKEN_TIME = 30;   // 初回カウンセリング・検査の時間（分）
+        const MAX_MENUS = 3;      // 同時に選べるメインメニュー数
+        const OPTION_PREFIX = '【追加】'; // LINEに送る追加メニュー名の接頭辞（GAS側と揃える）
+
+        // 画像URL（差し替えるときはここだけ変更）
+        const IMG = {
+            seitaiFirstNormal: 'https://www.dropbox.com/scl/fi/wq15ff51h4lv66mnwgnnu/_-_-No.1-60.jpg?rlkey=x9p69y1nu8fri77q0eb0twsiw&st=74ty5vf3&raw=1',
+            seitaiFirstLong: 'https://www.dropbox.com/scl/fi/kln39a7fo3uvfhezg2qgz/_-_-No.2-90.jpg?rlkey=xkdlkgh9efsfjo897rcnkepli&st=4m9dwr6t&raw=1',
+            seitaiFirstShort: 'https://www.dropbox.com/scl/fi/em9ogl25cfzdw44w8oxuu/_-_-No.3-30.jpg?rlkey=81it09kep7giredmiz0gwvfo9&st=5tfbr4dg&raw=1',
+            seitaiRepeatNormal: 'https://www.dropbox.com/scl/fi/juro0wrvo3lns4wb58rbe/2-_-_-No.1-60.png?rlkey=fyfzvhvoc5858zguvzplbaggn&st=hoxu16ep&raw=1',
+            seitaiRepeatLong: 'https://www.dropbox.com/scl/fi/3g2fr89tdtsoldy3f1zel/2-_-_-No.2-90.png?rlkey=dp2kxu0fo96appp8utbkd54hv&st=zgsy5spu&raw=1',
+            seitaiRepeatShort: 'https://www.dropbox.com/scl/fi/1cj7psrogz9dxu3pbvsen/2-_-_-No.3-30.png?rlkey=ajgbl6w8607y2oqujefjq227v&st=16ok3h55&raw=1',
+            kashiPain: 'https://www.dropbox.com/scl/fi/xw1kjhrvq8qsez7m51pc8/_2-_-_-1-10.jpg?rlkey=j0trz38zn5lgrglq3r2glrvp2&st=8rohn5sj&raw=1',
+            kashiBeauty: 'https://www.dropbox.com/scl/fi/5ajrujhxgvdqe5ghck3ab/_2-_-_-1-10.jpg?rlkey=xg03stvt9lr4lolmw3ngwiad6&st=xm3j6qch&raw=1',
+            kashiSix: 'https://www.dropbox.com/scl/fi/r9zkaobp0rnyb11i9q863/_2-_-_-6-30.png?rlkey=2smhaxcrsmb84q8fhbr0zpw07&st=em31t29b&raw=1',
+            kashiNinkatsu: 'https://www.dropbox.com/scl/fi/a7e2rz5srws5jdpn4l71a/_2-_-_-6-30.jpg?rlkey=n2fr72my4scci02arh2wuezyu&st=pknxc3g9&raw=1',
+            // 【要差し替え】赤いゴーグルを着用してLED照射を受けている女性のお客様の写真（未受領のため従来の画像のまま）
+            whiteTrial: 'https://www.dropbox.com/scl/fi/0b38t2mdikif1f7o08ny3/.jpg?rlkey=552lj6lx1dv4qmbmdpj0pig9u&st=k065xir7&raw=1',
+            // 現在掲載している女性のLED照射写真（変更なし）
+            whiteEasy: 'https://www.dropbox.com/scl/fi/id6re8upqiap246vmk8wj/10-2.jpg?rlkey=08csv7nxsqq7alk6vme88iex0&st=ebizzyri&raw=1',
+            // 【要差し替え】選定した男性のLED照射写真（未受領のため従来の画像のまま）
+            whiteSpecial: 'https://www.dropbox.com/scl/fi/2tzpj9b5gf1seo2uynnp3/15-3.png?rlkey=otujlkbmhdwmqi8voyceskg3g&st=8w83k6fx&raw=1',
+            // 【要差し替え】MOCの青い「認定ホワイトニングサロン」画像（未受領のため従来の「都度払い」画像を4メニュー共通で仮使用）
+            mocBlue: 'https://www.dropbox.com/scl/fi/l6jh2kqhocbdkc0grkk9f/.png?rlkey=66zsex6o4z8dotcgpq5zmfbns&st=in9fz91s&raw=1',
+            // 【要差し替え】MOCの「輝く白い歯」画像（未受領のため従来の「回数券をお持ちの方」画像のまま）
+            mocWhiteTeeth: 'https://www.dropbox.com/scl/fi/vc5v5emk4ervw88dtdk79/.png?rlkey=j3jzzn4ta84hdo8w4vozggto6&st=xib32n46&raw=1'
         };
 
-        let selectedVisitTime = 0; // 訪問回数で選択された時間
-
-        // 訪問回数ごとの時間設定 (例：初めて=20分、2回目以降=15分)
-        let irradiationsTimes = {
-            '部分可視光線治療': 10,
-            '全身可視光線治療': 30,
-            'クレンジング＋白ケシ': 10
+        // 共通の文面
+        const TXT = {
+            seitaiDesc: '首・腰などのつらさや身体の歪みが気になる方におすすめです。',
+            shortDesc: '【整体ショートコース】<br><br>首・腰などのつらさが気になる方におすすめです。<br><br>お時間が限られている方にもご利用いただける、短時間の整体コースです。<br><br>お一人おひとりの身体の状態に合わせて、気になる部分を中心に丁寧に施術いたします。',
+            painDesc: '気になる部分に可視光線を1照射行うメニューです。<br><br>ぎっくり腰・膝の痛み・炎症・しびれなど、身体のつらさが気になる方におすすめです。',
+            beautyDesc: 'お肌のコンディションが気になる方におすすめです。<br><br>⭐メイクをしたまま照射できます。<br><br>●コラーゲン・化粧のりUP<br>●肌トラブル解消<br>●老化予防<br><br>整体顔面矯正と共にかけると効果的！<br><br>お顔への可視光線照射で、お肌のケアを行います。<br><br>整体と組み合わせてご利用いただくこともできます。',
+            shokenLine: '初見料（カウンセリング・検査・アドバイス等）約30分：1,650円',
+            freeFirst: '電気治療または可視光線治療1照射：1,650円 → 無料サービス',
+            freeRepeat: '可視光線治療1照射（通常1,650円）→ 無料サービス',
+            firstLecture: '※初めての方は、カウンセリング・施術説明・使い方のレクチャーを含みます。',
+            medDesc: '医療機関で処方された専用ジェルを使用するホワイトニングです。'
         };
 
-        let selectedirradiationsTime = 0; // 訪問回数で選択された時間
-
-        let menuTimes = {
-            '人気No.3【初回】ショートコース(30分)': 60,
-            '人気No.1【初回】通常コース(60分)': 90,
-            '人気No.2【初回】ロングコース(90分)': 120,
-            'お試しホワイトニング-オープン記念・初回無料体験': 120,
-            'お手軽コース': 60,
-            '部分可視光線治療1照射(10分)': 10,
-            '全身同時6照射(30分)': 30,
-            '特別コース': 90,
-            '【回数券お持ちの方限定】プラチナホワイトニング': 90,
-            '【リピーター】ショートコース': 30,
-            '【リピーター】通常コース': 60,
-            '【リピーター】ロングコース': 90,
-            '部分可視光線治療のみ限定': 10
+        // メインメニュー
+        //  price   : 予約設定料金（初見料を含まない金額。初見料は shoken:true のメニューに初回のみ自動加算）
+        //  time    : 予約枠として押さえる分数（初回カウンセリング30分は shoken:true のメニューに初回のみ自動加算）
+        //            {first, repeat} の場合は「ご来店回数」で切り替え
+        //  prices  : お客様に表示する料金 [ラベル, 金額, 強調するか]
+        const MENUS = {
+            // ---------- 【A】初回・整体メニュー ----------
+            seitaiFirstNormal: {
+                name: '人気No.1 初回・通常コース（60分）', category: '整体', group: 'seitai',
+                price: 7150, time: 60, shoken: true, img: IMG.seitaiFirstNormal,
+                desc: TXT.seitaiDesc + '<br><br>丁寧なカウンセリングと検査を行い、お一人おひとりの身体の状態に合わせて施術いたします。<br><br>初めての方にも安心して受けていただけるよう、施術内容についても分かりやすくご説明いたします。',
+                breakdown: [TXT.shokenLine, '独自の手技 50～60分：7,150円', TXT.freeFirst],
+                prices: [['通常合計', '10,450円', false], ['初回特別価格', '8,800円', true]],
+                timeText: '約90分'
+            },
+            seitaiFirstLong: {
+                name: '人気No.2 初回・ロングコース（90分）', category: '整体', group: 'seitai',
+                price: 11000, time: 90, shoken: true, img: IMG.seitaiFirstLong,
+                desc: TXT.seitaiDesc + '<br><br>丁寧なカウンセリングと検査を行い、お一人おひとりの身体の状態に合わせて、時間をかけて施術いたします。<br><br>じっくり身体のケアを受けたい方におすすめのコースです。',
+                breakdown: [TXT.shokenLine, '独自の手技 80～90分：11,000円', TXT.freeFirst],
+                prices: [['通常合計', '14,300円', false], ['初回特別価格', '12,650円', true]],
+                timeText: '約110～120分'
+            },
+            seitaiFirstShort: {
+                name: '人気No.3 初回・ショートコース（30分）', category: '整体', group: 'seitai',
+                price: 4400, time: 30, shoken: true, img: IMG.seitaiFirstShort,
+                desc: TXT.shortDesc,
+                breakdown: [TXT.shokenLine, '独自の手技 20～30分：4,400円', TXT.freeFirst],
+                prices: [['通常合計', '7,700円', false], ['初回特別価格', '6,050円', true]],
+                timeText: '約60分'
+            },
+            // ---------- 【B】2回目以降・整体メニュー ----------
+            seitaiRepeatNormal: {
+                name: '人気No.1 通常コース（60分）', category: '整体', group: 'seitai',
+                price: 7150, time: 60, shoken: false, img: IMG.seitaiRepeatNormal,
+                desc: TXT.seitaiDesc + '<br><br>お一人おひとりの身体の状態に合わせて、丁寧に施術いたします。<br><br>定期的な身体のメンテナンスにもおすすめです。',
+                breakdown: ['独自の手技 60分：7,150円', TXT.freeRepeat],
+                prices: [['合計', '7,150円', true]],
+                timeText: '60分'
+            },
+            seitaiRepeatLong: {
+                name: '人気No.2 ロングコース（90分）', category: '整体', group: 'seitai',
+                price: 11000, time: 90, shoken: false, img: IMG.seitaiRepeatLong,
+                desc: TXT.seitaiDesc + '<br><br>お一人おひとりの身体の状態に合わせて、時間をかけて丁寧に施術いたします。<br><br>じっくり身体のケアを受けたい方におすすめのロングコースです。',
+                breakdown: ['独自の手技 90分：11,000円', TXT.freeRepeat],
+                prices: [['合計', '11,000円', true]],
+                timeText: '90分'
+            },
+            seitaiRepeatShort: {
+                name: '人気No.3 ショートコース（30分）', category: '整体', group: 'seitai',
+                price: 4400, time: 30, shoken: false, img: IMG.seitaiRepeatShort,
+                desc: TXT.shortDesc,
+                breakdown: ['独自の手技 30分：4,400円', TXT.freeRepeat],
+                prices: [['合計', '4,400円', true]],
+                timeText: '30分'
+            },
+            // ---------- 【A】初回・可視光線治療 ----------
+            kashiFirstPain: {
+                name: '可視光線治療1照射（消炎・鎮痛）', category: '可視光線治療', group: 'kashi',
+                price: 1650, addOnPrice: 990, time: 10, shoken: true, img: IMG.kashiPain,
+                desc: TXT.painDesc,
+                breakdown: ['初見料（カウンセリング・検査・アドバイス等）：1,650円', '可視光線治療1照射：1,650円'],
+                prices: [['当店を初めてご利用の方', '3,300円', true], ['すでに整体を受けたことがある方', '1,650円', false], ['整体に追加する場合', '990円', false]],
+                timeText: '10分<br>※初回はカウンセリング時間が別途必要です。'
+            },
+            kashiFirstBeauty: {
+                name: '可視光線治療1照射（美容＆美顔）', category: '可視光線治療', group: 'kashi',
+                price: 1650, addOnPrice: 990, time: 10, shoken: true, img: IMG.kashiBeauty,
+                desc: TXT.beautyDesc,
+                breakdown: ['初見料（カウンセリング・検査・アドバイス等）：1,650円', '可視光線治療1照射：1,650円'],
+                prices: [['当店を初めてご利用の方', '3,300円', true], ['すでに整体を受けたことがある方', '1,650円', false], ['整体コースに追加する場合', '990円', false]],
+                timeText: '10分<br>※初回はカウンセリング時間が別途必要です。'
+            },
+            kashiFirstSix: {
+                name: '可視光線全身同時6照射', category: '可視光線治療', group: 'kashi',
+                price: 4950, time: 30, shoken: true, img: IMG.kashiSix,
+                desc: '三重県内でも珍しい、6台同時照射による全身可視光線療法です。<br><br>基本は下半身に3照射、上半身に3照射を行います。照射箇所はご相談のうえ決定いたします。',
+                breakdown: ['#【初めてご利用の方】', TXT.shokenLine, '可視光線治療30分：4,950円', '#【すでに当店で整体を受けたことがある方】', '!初見料は不要です。', '可視光線治療30分：4,950円'],
+                prices: [['初めてご利用の方', '6,600円', true], ['すでに整体を受けたことがある方', '4,950円', false]],
+                timeText: '初回：約60分<br>初見料不要の方・2回目以降：約30分'
+            },
+            // ---------- 【B】2回目以降・可視光線治療 ----------
+            kashiRepeatPain: {
+                name: '可視光線治療1照射（消炎・鎮痛）', category: '可視光線治療', group: 'kashi',
+                price: 1650, addOnPrice: 990, time: 10, shoken: false, img: IMG.kashiPain,
+                desc: TXT.painDesc,
+                prices: [['通常料金', '1,650円', true], ['整体に追加する場合', '990円', false]],
+                timeText: '10分'
+            },
+            kashiRepeatBeauty: {
+                name: '可視光線治療1照射（美容＆美顔）', category: '可視光線治療', group: 'kashi',
+                price: 1650, addOnPrice: 990, time: 10, shoken: false, img: IMG.kashiBeauty,
+                desc: TXT.beautyDesc,
+                prices: [['通常料金', '1,650円', true], ['整体に追加する場合', '990円', false]],
+                timeText: '10分'
+            },
+            kashiRepeatSix: {
+                name: '可視光線全身同時6照射', category: '可視光線治療', group: 'kashi',
+                price: 4950, time: 30, shoken: false, img: IMG.kashiSix,
+                desc: '全身を同時に6か所照射する可視光線療法です。<br><br>身体を温めながら、全身のケアをしたい方におすすめです。',
+                prices: [['', '4,950円', true]],
+                timeText: '約30分'
+            },
+            kashiRepeatNinkatsu: {
+                name: '可視光線全身同時6照射・妊活サポート', category: '可視光線治療', group: 'kashi',
+                price: 4950, time: 30, shoken: false, img: IMG.kashiNinkatsu,
+                desc: '全身を同時に6か所照射する可視光線療法です。<br><br>身体を温めながら、全身のケアをしたい方や、妊活中の身体のコンディションを整えたい方におすすめです。',
+                prices: [['', '4,950円', true]],
+                timeText: '約30分'
+            },
+            // ---------- 【A】美容ホワイトニング ----------
+            whiteTrial: {
+                name: '毎月5名様限定・初回無料ホワイトニング体験', category: '美容ホワイトニング', group: 'white',
+                price: 0, time: 90, shoken: false, img: IMG.whiteTrial,
+                desc: '初めての方限定！<br><br>8分×2照射を無料でお試しいただけます。<br><br>初回カウンセリング・ホワイトニングの説明・セルフでのやり方のレクチャーを行います。',
+                cond: '次回のご予約と次回分のお会計をお願いいたします。',
+                prices: [['', '0円', true]],
+                timeText: '約90分'
+            },
+            whiteEasy: {
+                name: 'お手軽ホワイトニングコース', category: '美容ホワイトニング', group: 'white',
+                price: 4800, time: { first: 90, repeat: 40 }, shoken: false, img: IMG.whiteEasy,
+                desc: '10分×2照射のセルフホワイトニングコースです。<br><br>歯の着色汚れが気になる方や、気軽にホワイトニングを始めてみたい方におすすめです。<br><br>ご自身でホワイトニングを行っていただくセルフ方式です。',
+                prices: [['通常価格', '6,800円', false], ['お得な価格', '4,800円', true]],
+                timeText: '初回：約90分<br>2回目以降：約40分<br>' + TXT.firstLecture
+            },
+            whiteSpecial: {
+                name: '特別ホワイトニングコース', category: '美容ホワイトニング', group: 'white',
+                price: 7500, time: { first: 120, repeat: 90 }, shoken: false, img: IMG.whiteSpecial,
+                desc: '15分×3照射のセルフホワイトニングコースです。<br><br>お手軽コースよりも照射時間を長く取りたい方や、歯の着色汚れが気になる方におすすめです。<br><br>ご自身でホワイトニングを行っていただくセルフ方式です。',
+                prices: [['通常価格', '9,500円', false], ['お得な価格', '7,500円', true]],
+                timeText: '初回：約120分<br>2回目以降：約90分<br>' + TXT.firstLecture
+            },
+            // ---------- 【B】医療提携プラチナホワイトニング ----------
+            medOnce: {
+                name: '医療提携プラチナホワイトニング 1回来店', category: '医療提携ホワイトニング', group: 'white',
+                price: 7700, time: { first: 150, repeat: 90 }, shoken: false, img: IMG.mocBlue,
+                desc: TXT.medDesc + '<br><br>1回来店ごとにご利用いただけるコースです。<br><br>医療ジェルをすでにお持ちの方や、回数券ではなく1回ずつ利用したい方におすすめです。<br><br>※医療ジェルをお持ちでない方は、別途クリニックでの診療・ジェル購入が必要です。詳しくはお問い合わせください。',
+                prices: [['当店施設使用料', '7,700円', true]],
+                timeText: '初回：約150分<br>2回目以降：約90分'
+            },
+            medThree: {
+                name: '医療提携プラチナホワイトニング 3回来店コース', category: '医療提携ホワイトニング', group: 'white',
+                // 【確認待ち】初回のお客様向け所要時間は未確定。予約枠は「1回来店」の初回と同じ150分で仮設定（お客様には非表示）
+                price: 18000, time: { first: 150, repeat: 90 }, shoken: false, img: IMG.mocBlue,
+                desc: TXT.medDesc + '<br><br>3回来店していただくコースです。<br><br>【施術内容】<br>1回来店あたり15分×3照射<br><br>歯を白く明るくしたい方におすすめです。<br><br>※別途、クリニックでの医療ジェル代・診療代が必要です。',
+                prices: [['当店施設使用料', '3回分18,000円', true], ['', '（1回あたり6,000円）', false]],
+                timeText: '2回目以降：約90分'
+            },
+            medFive: {
+                name: '医療提携プラチナホワイトニング 5回来店コース', category: '医療提携ホワイトニング', group: 'white',
+                // 【確認待ち】初回のお客様向け所要時間は未確定。予約枠は150分で仮設定（お客様には非表示）
+                price: 25000, time: { first: 150, repeat: 90 }, shoken: false, img: IMG.mocBlue,
+                desc: TXT.medDesc + '<br><br>5回来店していただくコースです。<br><br>【施術内容】<br>1回来店あたり15分×3照射<br><br>歯を白く明るくしたい方におすすめです。<br><br>※別途、クリニックでの医療ジェル代・診療代が必要です。',
+                prices: [['当店施設使用料', '5回分25,000円', true], ['', '（1回あたり5,000円）', false]],
+                timeText: '2回目以降：約90分'
+            },
+            medTen: {
+                name: '医療提携プラチナホワイトニング 10回来店契約・前半5回特別価格', category: '医療提携ホワイトニング', group: 'white',
+                // 【確認待ち】2回目以降のお客様向け所要時間は未確定。予約枠は他の医療メニューと同じ90分で仮設定（お客様には非表示）
+                price: 15000, time: { first: 150, repeat: 90 }, shoken: false, img: IMG.mocBlue,
+                desc: '医療機関処方の専用ジェルを使用するホワイトニングです。<br><br>1回来店につき、15分×3照射を行います。<br><br>【10回来店のご利用を前提とした特別価格】<br><br>通常25,000円の前半5回分を、10,000円引きの15,000円でご利用いただけます。<br><br>後半6～10回目の5回分は25,000円となり、5回目のご来店時にお支払いいただきます。<br><br>※前半5回分の割引は、合計10回来店いただくことを前提とした特典です。<br><br>※別途、クリニックで医療ジェル代17,500円・診療代4,400円が必要です。',
+                breakdown: ['#【当店施設使用料】', '前半5回分通常価格：25,000円', '前半5回分特別価格：15,000円', '後半5回分：25,000円'],
+                prices: [['初回お支払い金額', '15,000円', true], ['5回目ご来店時のお支払い金額', '25,000円', false], ['10回来店契約合計', '40,000円', false]],
+                timeText: '初回：約150分'
+            },
+            medTicket: {
+                name: '医療ホワイトニング回数券をお持ちの方', category: '医療提携ホワイトニング', group: 'white',
+                price: 0, time: 90, shoken: false, img: IMG.mocWhiteTeeth,
+                desc: '医療ジェルをご購入済みで、当店の医療ホワイトニング回数券をお持ちの方はこちらからご予約ください。',
+                prices: [['来店時のお支払い', '0円', true]],
+                timeText: '約90分'
+            }
         };
 
-        let selectedMenuTime = 0;
+        // 追加メニュー（オプション）
+        const OPTIONS = {
+            // ---------- 【A】整体の追加メニュー ----------
+            optSeitaiPain: {
+                name: '可視光線治療1照射（消炎・鎮痛）', group: 'seitai', price: 990, time: 10,
+                desc: '身体の気になる部分に可視光線を追加で1照射行います。',
+                priceText: '通常料金：1,650円 → 整体に追加する場合：990円', timeText: '10分'
+            },
+            optSeitaiBeauty: {
+                name: '可視光線治療1照射（美容＆美顔）', group: 'seitai', price: 990, time: 10,
+                desc: 'お顔への可視光線照射で、お肌のケアを行います。<br>⭐メイクをしたまま照射できます。',
+                priceText: '通常料金：1,650円 → 整体に追加する場合：990円', timeText: '10分'
+            },
+            optSeitaiSix: {
+                name: '可視光線全身同時6照射', group: 'seitai', price: 4950, time: 30,
+                desc: '6台の機器を使用し、全身を同時に6か所照射する可視光線療法です。<br>身体を温めながら、全身のケアを行います。',
+                priceText: '4,950円', timeText: '約30分'
+            },
+            // ---------- 【B】ホワイトニングの追加メニュー ----------
+            optWhiteOne: {
+                name: '可視光線治療1照射', group: 'white', price: 990, time: 10,
+                desc: '気になる部分に可視光線を1照射行います。<br>ホワイトニングと組み合わせてご利用いただけます。',
+                priceText: '通常料金：1,650円 → 追加料金：990円', timeText: '10分'
+            },
+            optWhiteSix: {
+                name: '可視光線全身同時6照射', group: 'white', price: 4950, time: 30,
+                desc: '6台の機器を使用し、全身を同時に6か所照射する可視光線療法です。<br>身体を温めながら、全身のケアを行います。',
+                priceText: '4,950円', timeText: '約30分'
+            },
+            optWhiteCleansing: {
+                name: 'クレンジング＋白ケシ', group: 'white', price: 550, time: 10,
+                desc: 'タンパク質除去用のクレンジングジェル（ジェル状の歯磨き粉）をスポンジ状の白ケシにつけて歯を磨き、歯の着色を取り除くケアです。',
+                priceText: '550円', timeText: '10分'
+            }
+        };
+
+        const NOTE = {
+            kashiFirst: '当店で初めて施術を受けられる方には、カウンセリング・検査・アドバイス等の初見料1,650円が必要です。<br>すでに当店で整体を受けたことがある方は、初見料は不要です。<br>※すでに当店で整体を受けたことがある方は、ご来店回数で「2回目以降」をお選びください。',
+            med: '医療機関で処方された専用ジェルを使用するホワイトニングです。<br>医療ジェル代・診療代はクリニックへのお支払いとなり、当店では施設使用料をいただいております。<div class="cn-title">【クリニックへのお支払い料金】</div>・医療ジェル代：17,500円<br>・クリニック診療代：4,400円<br>※上記は当店施設使用料とは別途必要です。',
+            seitaiOption: '※各コースに含まれる無料サービスの1照射とは別に、追加で照射をご希望の場合の有料メニューです。'
+        };
+
+        const GROUP_LABEL = { seitai: '整体メニュー', kashi: '可視光線治療', white: 'ホワイトニング' };
+
+        // 画面の構成（ご来店回数 → カテゴリー → メニュー／追加メニュー）
+        const SECTIONS = [
+            {
+                id: 'seitaiFirst', visit: '初回', group: 'seitai',
+                blocks: [{ title: '初回・整体メニュー', menus: ['seitaiFirstNormal', 'seitaiFirstLong', 'seitaiFirstShort'] }],
+                optionTitle: '整体の追加メニュー', optionNote: NOTE.seitaiOption,
+                options: ['optSeitaiPain', 'optSeitaiBeauty', 'optSeitaiSix']
+            },
+            {
+                id: 'kashiFirst', visit: '初回', group: 'kashi',
+                blocks: [{ title: '初回・可視光線治療', note: NOTE.kashiFirst, menus: ['kashiFirstPain', 'kashiFirstBeauty', 'kashiFirstSix'] }]
+            },
+            {
+                id: 'whiteFirst', visit: '初回', group: 'white',
+                blocks: [
+                    { title: '美容ホワイトニング', menus: ['whiteTrial', 'whiteEasy', 'whiteSpecial'] },
+                    { title: '医療提携プラチナホワイトニング', note: NOTE.med, menus: ['medOnce', 'medThree', 'medFive', 'medTen', 'medTicket'] }
+                ],
+                optionTitle: 'ホワイトニングの追加メニュー',
+                options: ['optWhiteOne', 'optWhiteSix', 'optWhiteCleansing']
+            },
+            {
+                id: 'seitaiRepeat', visit: '2回目以降', group: 'seitai',
+                blocks: [{ title: '2回目以降・整体メニュー', menus: ['seitaiRepeatNormal', 'seitaiRepeatLong', 'seitaiRepeatShort'] }],
+                optionTitle: '整体の追加メニュー', optionNote: NOTE.seitaiOption,
+                options: ['optSeitaiPain', 'optSeitaiBeauty', 'optSeitaiSix']
+            },
+            {
+                id: 'kashiRepeat', visit: '2回目以降', group: 'kashi',
+                blocks: [{ title: '2回目以降・可視光線治療', menus: ['kashiRepeatPain', 'kashiRepeatBeauty', 'kashiRepeatSix', 'kashiRepeatNinkatsu'] }]
+            },
+            {
+                id: 'whiteRepeat', visit: '2回目以降', group: 'white',
+                blocks: [
+                    // 無料体験は初めての方限定のため、2回目以降には表示しない
+                    { title: '美容ホワイトニング', menus: ['whiteEasy', 'whiteSpecial'] },
+                    { title: '医療提携プラチナホワイトニング', note: NOTE.med, menus: ['medOnce', 'medThree', 'medFive', 'medTen', 'medTicket'] }
+                ],
+                optionTitle: 'ホワイトニングの追加メニュー',
+                options: ['optWhiteOne', 'optWhiteSix', 'optWhiteCleansing']
+            }
+        ];
+
+        function yen(n) {
+            return n.toLocaleString('ja-JP') + '円';
+        }
+
+        function formatMinutes(totalMinutes) {
+            const hours = Math.floor(totalMinutes / 60);
+            const minutes = totalMinutes % 60;
+            return (hours > 0 ? hours + '時間' : '') + ((minutes > 0 || hours === 0) ? minutes + '分' : '');
+        }
+
+        // メニューセクションのHTMLを生成
+        function renderMenuSections() {
+            const container = document.getElementById('menuSectionContainer');
+            container.innerHTML = SECTIONS.map(function (sec) {
+                let out = '<div id="' + sec.id + '" class="menu-section" data-group="' + sec.group + '">';
+                sec.blocks.forEach(function (block) {
+                    out += '<div class="labeltyuuou"><span class="highlight-text">◆' + block.title + '◆</span></div>';
+                    if (block.note) {
+                        out += '<div class="category-note">' + block.note + '</div>';
+                    }
+                    out += '<div class="symptoms">';
+                    block.menus.forEach(function (id) {
+                        const m = MENUS[id];
+                        out += '<button type="button" data-menu-id="' + id + '" data-category="' + m.category + '" onclick="selectSymptom(this)">' + m.name + '</button>';
+                    });
+                    out += '</div>';
+                });
+                if (sec.options) {
+                    out += '<div class="labeltyuuou option-label"><span class="highlight-text">' + sec.optionTitle + '</span></div>';
+                    if (sec.optionNote) {
+                        out += '<div class="category-note">' + sec.optionNote + '</div>';
+                    }
+                    out += '<div class="irradiations">';
+                    sec.options.forEach(function (id) {
+                        const o = OPTIONS[id];
+                        out += '<button type="button" data-option-id="' + id + '" onclick="selectirradiations(this)">' + o.name + '</button>';
+                        out += '<div class="info-textmenu">' + o.desc + '<br><span class="opt-price">料金：' + o.priceText + '</span><br>所要時間：' + o.timeText + '</div>';
+                    });
+                    out += '</div>';
+                }
+                out += '</div>';
+                return out;
+            }).join('');
+        }
+
+        renderMenuSections();
 
         // 入力内容をローカルストレージに保存
         function saveInput(id) {
@@ -1246,6 +1727,9 @@
 
             if (savedName) document.getElementById('name').value = savedName;
             if (savedPhone) document.getElementById('phone').value = savedPhone;
+
+            // 初期状態でカレンダーを非表示にする
+            document.querySelector('.calendar-container').style.display = 'none';
         });
 
         // スムーズスクロール
@@ -1263,55 +1747,125 @@
             });
         });
 
+        // 選択状態から料金・所要時間を計算し直す
+        function recalc() {
+            const isFirst = visitCount === '初回';
+            const menuButtons = Array.from(document.querySelectorAll('.symptoms button.active'));
+            const menuIds = menuButtons.map(function (btn) { return btn.getAttribute('data-menu-id'); });
+            const groups = menuIds.map(function (id) { return MENUS[id].group; });
+
+            // 対応するメインメニューが選ばれていない追加メニューは解除する
+            document.querySelectorAll('.irradiations button.active').forEach(function (btn) {
+                const o = OPTIONS[btn.getAttribute('data-option-id')];
+                if (groups.indexOf(o.group) === -1) {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const hasSeitai = groups.indexOf('seitai') !== -1;
+            shokenApplied = isFirst && menuIds.some(function (id) { return MENUS[id].shoken; });
+            let shokenAssigned = false;
+
+            selectedSymptom = [];
+            menuPrice = 0;
+            selectedMenuTime = 0;
+
+            menuIds.forEach(function (id) {
+                const m = MENUS[id];
+                let price = m.price;
+                let time = (typeof m.time === 'object') ? (isFirst ? m.time.first : m.time.repeat) : m.time;
+                const notes = [];
+
+                // 整体コースと一緒に可視光線1照射を選んだ場合は「整体に追加する場合」の料金
+                if (hasSeitai && m.group === 'kashi' && m.addOnPrice !== undefined) {
+                    price = m.addOnPrice;
+                    notes.push('整体に追加する場合の料金');
+                }
+
+                // 初見料・初回カウンセリング時間は1回の予約につき1回分だけ加算
+                if (shokenApplied && m.shoken && !shokenAssigned) {
+                    price += SHOKEN_FEE;
+                    time += SHOKEN_TIME;
+                    shokenAssigned = true;
+                    notes.push('初見料' + yen(SHOKEN_FEE) + '込み');
+                }
+
+                selectedSymptom.push({ id: id, category: m.category, name: m.name, price: price, time: time, note: notes.join('・') });
+                menuPrice += price;
+                selectedMenuTime += time;
+            });
+
+            selectedOptions = [];
+            optionsPrice = 0;
+            selectedirradiationsTime = 0;
+            document.querySelectorAll('.irradiations button.active').forEach(function (btn) {
+                const id = btn.getAttribute('data-option-id');
+                const o = OPTIONS[id];
+                selectedOptions.push({ id: id, name: o.name, price: o.price, time: o.time });
+                optionsPrice += o.price;
+                selectedirradiationsTime += o.time;
+            });
+            irradiationsCount = selectedOptions.map(function (o) { return o.name; }).join(', ');
+
+            totalAmount = menuPrice + optionsPrice;
+        }
+
+        function getTotalMinutes() {
+            return selectedMenuTime + selectedirradiationsTime + selectedVisitTime;
+        }
+
         function updateDisplayInfo() {
             const name = document.getElementById('name').value;
-            const visitCountText = visitCount ? `<span style="color:#13ca5e;"><strong>【ご来店回数】</strong></span><br>・${visitCount}` : '・来店回数が未選択です';
-            const selectedMenuText = selectedMenu ? `<span style="color:#13ca5e;"><strong>【コース】</strong></span><br>・${selectedMenu}` : '・コースが未選択です';
+            const head = function (label) { return '<span style="color:#13ca5e;"><strong>【' + label + '】</strong></span><br>'; };
+
+            const visitCountText = visitCount ? head('ご来店回数') + '・' + visitCount : '・来店回数が未選択です';
 
             const selectedSymptomText = selectedSymptom.length > 0
-                ? `<span style="color:#13ca5e;"><strong>【メニュー】</strong></span><br>・${selectedSymptom.map(item => `《${item.category}》${item.name}`).join('<br>・')}`
+                ? head('メニュー') + selectedSymptom.map(function (item) { return '・《' + item.category + '》' + item.name; }).join('<br>')
                 : '・メニューが未選択です';
 
-            const irradiationsText = irradiationsCount
-                ? `<span style="color:#13ca5e;"><strong>【オプション】</strong></span><br>・${irradiationsCount.split(', ').join('<br>・')}`
-                : '・オプション無し';
+            const irradiationsText = selectedOptions.length > 0
+                ? head('追加メニュー') + selectedOptions.map(function (o) { return '・' + o.name + '（' + yen(o.price) + '／' + o.time + '分）'; }).join('<br>')
+                : '・追加メニュー無し';
 
-            let totalMinutes = selectedMenuTime + selectedirradiationsTime + selectedVisitTime;
-            let hours = Math.floor(totalMinutes / 60);
-            let minutes = totalMinutes % 60;
-            let totalTimeText = `<span style="color:#13ca5e;"><strong>【所要時間】</strong></span><br>・${hours > 0 ? hours + '時間' : ''}${minutes}分`;
+            const totalTimeText = head('所要時間') + '・' + (selectedSymptom.length > 0 ? '約' + formatMinutes(getTotalMinutes()) : '-');
 
-            const totalAmountText = `<span style="color:#13ca5e;"><strong>【合計金額】</strong></span><br>・¥${menuPrice + optionsPrice}`;
-            const selectedDateText = selectedFullDate ? `<span style="color:#13ca5e;"><strong>【希望日時】</strong></span><br>・${selectedFullDate}` : '・日時が未選択です';
+            let breakdownText = '';
+            if (selectedSymptom.length > 0) {
+                const lines = selectedSymptom.map(function (item) {
+                    return item.name + '：' + yen(item.price) + (item.note ? '（' + item.note + '）' : '');
+                }).concat(selectedOptions.map(function (o) {
+                    return '追加）' + o.name + '：' + yen(o.price);
+                }));
+                breakdownText = '<br><span class="summary-breakdown">' + lines.join('<br>') + '</span>';
+            }
+            const totalAmountText = head('合計金額') + '・' + (selectedSymptom.length > 0 ? yen(menuPrice + optionsPrice) : '-') + breakdownText;
+            const selectedDateText = selectedFullDate ? head('希望日時') + '・' + selectedFullDate : '・日時が未選択です';
 
             // 修正ボタン付きのHTMLを作成
-            document.getElementById('displayInfo').innerHTML = `
-        <div class="info-row">
-            <p><span style="color:#13ca5e;"><strong>【お名前】</strong></span><br>・${name}</p>
-            <button class="edit-button" onclick="scrollToElement('name')">修正する</button>
-        </div>
-        <hr>
-        <div class="info-row">
-            <p>${visitCountText}</p>
-            <button class="edit-button" onclick="scrollToElement('firstVisit')">修正する</button>
-        </div>
-        <hr>
-        <div class="info-row">
-            <p>${selectedSymptomText}</p>
-            <button class="edit-button" onclick="scrollToElement('male'); scrollToElement('female'); scrollToElement('whitening');">修正する</button>
-        </div>
-        <hr>
-        <div class="info-row">
-            <p>${irradiationsText}</p>
-            <button class="edit-button" onclick="scrollToElement('firstirradiations')">修正する</button>
-        </div>
-        <hr>
-        <div class="info-row">
-            <p>${selectedDateText}</p>
-            <button class="edit-button" onclick="scrollToElement('calendar1')">修正する</button>
-        </div>
-        <hr>
-    `;
+            document.getElementById('displayInfo').innerHTML =
+                '<div class="info-row">' +
+                '<p><span style="color:#13ca5e;"><strong>【お名前】</strong></span><br>・' + escapeHtml(name) + '</p>' +
+                '<button class="edit-button" onclick="scrollToElement(\'name\')">修正</button>' +
+                '</div><hr>' +
+                '<div class="info-row"><p>' + visitCountText + '</p>' +
+                '<button class="edit-button" onclick="scrollToElement(\'firstVisit\')">修正</button>' +
+                '</div><hr>' +
+                '<div class="info-row"><p>' + selectedSymptomText + '</p>' +
+                '<button class="edit-button" onclick="scrollToElement(\'course\')">修正</button>' +
+                '</div><hr>' +
+                '<div class="info-row"><p>' + irradiationsText + '</p>' +
+                '<button class="edit-button" onclick="scrollToOptions()">修正</button>' +
+                '</div><hr>' +
+                '<div class="info-row"><p>' + totalTimeText + '</p></div><hr>' +
+                '<div class="info-row"><p>' + selectedDateText + '</p>' +
+                '<button class="edit-button" onclick="scrollToElement(\'calendar1\')">修正</button>' +
+                '</div><hr>' +
+                '<div class="info-row"><p>' + totalAmountText + '</p></div><hr>';
+        }
+
+        function escapeHtml(text) {
+            return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         // スクロール関数
@@ -1322,329 +1876,169 @@
             }
         }
 
-        // 各ボタンや入力フィールドでupdateDisplayInfoを呼び出すようにする
+        // 表示中カテゴリーの追加メニュー欄へスクロール（無ければメニュー選択欄へ）
+        function scrollToOptions() {
+            const target = document.querySelector('.menu-section.active .option-label') || document.getElementById('course');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
         document.getElementById('name').addEventListener('input', updateDisplayInfo);
-        document.querySelectorAll('.visit-buttons button').forEach(button => {
-            button.addEventListener('click', updateDisplayInfo);
-        });
-        document.querySelectorAll('.symptoms button').forEach(button => {
-            button.addEventListener('click', updateDisplayInfo);
-        });
-        document.querySelectorAll('.irradiations button').forEach(button => {
-            button.addEventListener('click', updateDisplayInfo);
-        });
 
-        document.querySelectorAll('.symptoms button').forEach(button => {
-            button.addEventListener('click', () => {
-                const calendarContainer = document.querySelector('.calendar-container');
+        // メニューの詳細カード（説明文・料金の内訳・料金・所要時間）
+        function createTreatmentContent(m) {
+            let out = '<div class="treatment-container">';
 
-                // 選択されたメニューがあればカレンダーを表示
-                if (document.querySelectorAll('.symptoms button.active').length > 0) {
-                    calendarContainer.style.display = 'block';
-                } else {
-                    // 選択が解除された場合、カレンダーを非表示
-                    calendarContainer.style.display = 'none';
-                }
+            out += '<div class="treatment-image">' +
+                '<div class="spinner-overlay"><div class="spinner"></div></div>' +
+                '<img src="' + m.img + '" alt="' + m.name + '" ' +
+                'onload="this.style.display=\'block\'; this.previousElementSibling.style.display=\'none\';" ' +
+                'onerror="this.previousElementSibling.style.display=\'none\';">' +
+                '</div>';
+
+            out += '<div class="treatment-description">' + m.desc + '</div>';
+
+            if (m.cond) {
+                out += '<div class="treatment-cond">' + m.cond + '</div>';
+            }
+
+            out += '<div class="treatment-price">';
+            if (m.breakdown) {
+                out += '<div class="price-breakdown"><div class="pb-title">《料金の内訳》</div>';
+                m.breakdown.forEach(function (line) {
+                    if (line.charAt(0) === '#') {
+                        out += '<div class="pb-head">' + line.substring(1) + '</div>';
+                    } else if (line.charAt(0) === '!') {
+                        out += '<div>' + line.substring(1) + '</div>';
+                    } else {
+                        out += '<div>・' + line + '</div>';
+                    }
+                });
+                out += '</div>';
+            }
+            m.prices.forEach(function (p) {
+                out += '<div class="price-line' + (p[2] ? '' : ' sub') + '">' + (p[0] ? p[0] + '：' : '') + '<strong>' + p[1] + '</strong></div>';
             });
-        });
+            out += '</div>';
 
-        // 初期状態でカレンダーを非表示にする
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelector('.calendar-container').style.display = 'none';
-        });
+            out += '<div class="treatment-time">' + m.timeText.split('<br>').map(function (line) {
+                return line.charAt(0) === '※' ? line : '<strong>' + line + '</strong>';
+            }).join('<br>') + '</div>';
 
-        // 日付セルのクリックイベントで希望日時を更新
-        document.querySelectorAll('.calendar td').forEach(cell => {
-            cell.addEventListener('click', () => {
-                selectDate(cell);
-                updateDisplayInfo();  // 日付を選択したら即座に表示を更新
-            });
-        });
+            out += '</div>';
+            return out;
+        }
 
-        function selectSymptom(button, treatmentId) {
+        function updateCalendarVisibility() {
+            const calendarContainer = document.querySelector('.calendar-container');
+            // 選択されたメニューがあればカレンダーを表示
+            calendarContainer.style.display = selectedSymptom.length > 0 ? 'block' : 'none';
+        }
+
+        function selectSymptom(button) {
             // 選択された日時をリセット
             selectedFullDate = '';
 
             const treatmentText = document.getElementById('treatment-text');
-            const selectedMenusDisplay = document.getElementById("selected-menus-display");
-            const selectedMenuNameDiv = document.getElementById('selected-menu-name');
+            const menuId = button.getAttribute('data-menu-id');
 
-            // クリックしたボタンがすでに `active` なら解除
+            // クリックしたボタンがすでに active なら解除
             if (button.classList.contains('active')) {
                 button.classList.remove('active');
             } else {
-                let updatedSelectedButtons = document.querySelectorAll('.symptoms button.active');
-                if (updatedSelectedButtons.length >= 3) return;
+                if (document.querySelectorAll('.symptoms button.active').length >= MAX_MENUS) {
+                    alert('メニューは最大' + MAX_MENUS + 'つまで選択できます。');
+                    return;
+                }
                 button.classList.add('active');
             }
 
-            // ← ここで最新状態を再取得
-            let updatedSelectedButtons = document.querySelectorAll('.symptoms button.active');
+            recalc();
 
-            // メニュー時間と価格をリセット
-            selectedMenuTime = 0;
-            selectedSymptom = [];
-            menuPrice = 0;
-
-            // ボタンがすべて解除された場合
-            if (updatedSelectedButtons.length === 0) {
+            if (button.classList.contains('active')) {
+                // 選択したメニューの詳細をボタンの直下に表示
+                treatmentText.innerHTML = createTreatmentContent(MENUS[menuId]);
+                treatmentText.setAttribute('data-menu-id', menuId);
+                button.parentNode.insertBefore(treatmentText, button.nextSibling);
+                treatmentText.style.display = 'block';
+            } else if (treatmentText.getAttribute('data-menu-id') === menuId) {
                 treatmentText.style.display = 'none';
-                selectedMenusDisplay.style.display = 'none';
-                selectedMenusDisplay.innerHTML = '';
-                selectedMenuNameDiv.style.display = 'none';  // ← 忘れずここで非表示に
-                return;
-            } else {
-                // 選択された各ボタンについて処理
-                updatedSelectedButtons.forEach((btn) => {
-                    const selectedMenuName = btn.textContent;
-                    const category = btn.getAttribute('data-category'); // 追加
-                    selectedSymptom.push({ category, name: selectedMenuName }); // ← 変更
-                    selectedMenuTime += menuTimes[selectedMenuName] || 0;
-                    menuPrice += parseInt(btn.getAttribute('data-price'), 10) || 0;
-                });
             }
 
-            console.log('選択されたメニューの時間:', selectedMenuTime);
+            updateSelectedMenusDisplay();
+            updateCalendarVisibility();
 
             // カレンダーを更新するために取得する日付を渡す
             fetchAvailability(currentDate);
 
-            function createTreatmentContent(title, imageUrl, description, price, time) {
-                return `
-        <div class="treatment-container">
-            <div style="font-size: 18px; font-weight: bold;">${title}</div>
-        </div>
-
-        <div class="treatment-image">
-            <div class="spinner-overlay">
-                <div class="spinner"></div>
-            </div>
-            <img src="${imageUrl}" alt="${title}" style="width: 100%; height: 100%; display: none;" 
-                 onload="this.style.display='block'; this.previousElementSibling.style.display='none';">
-        </div>
-
-        <div class="treatment-description">${description}</div>
-
-        <div class="treatment-price">
-            <span>料金：</span><span>${price}</span><br>
-            <span>所要時間：</span><span>${time}</span>
-        </div>`;
-            }
-
-            if (treatmentId === 'treatment1') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '人気No.1【初回】通常コース(60分)',
-                    'https://www.dropbox.com/scl/fi/71qbof50y32ex4rd8figk/sdasds.png?rlkey=w2sgkxbr7oyt08s03b0xuxfmy&st=hvpfcczc&raw=1',
-                    '首腰のツラさはその日のうちに解消！他院ない施術に電気機器・可視光線療法を組み合わせた独自療法で回復',
-                    '¥8800',
-                    '90分'
-                );
-            } else if (treatmentId === 'treatment2') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '人気No.2【初回】ロングコース(90分)',
-                    'https://www.dropbox.com/scl/fi/qkbaj0uslc2ydatejpo5a/dsczxc.png?rlkey=jvq3f2s24q5igee1t8z15oc41&st=yp7hw1bj&raw=1',
-                    '首肩のツラさはその日のうちに解消！他院にはない施術と電気療法機器の使用・可視光線療法を組み合わせた独自療法で回復',
-                    '¥12650',
-                    '120分'
-                );
-            } else if (treatmentId === 'treatment3') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '人気No.3【初回】ショートコース(30分)',
-                    'https://www.dropbox.com/scl/fi/btv555nn5ozw7mt5ujm4v/xzdwwad.png?rlkey=i7jyx8jr9r3pr2jzjxroi0it0&st=p0b9a31n&raw=1',
-                    '首腰各部位の悩みに合わせた施術！電気機器・可視光線療法を組み合わせた独自療法で回復',
-                    '¥6050',
-                    '30分'
-                );
-            } else if (treatmentId === 'treatment4') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '部分可視光線治療1照射(10分)',
-                    'https://www.dropbox.com/scl/fi/05hcbun6yu76rza0zer12/U74DgkZ2muGYKSo7vTFqfDpdcdU5IqMdgaXQVekhY_9mhUFSKSTqJ0UXpblbO8jJxD5xSXLTT8xHLXnd07htff-Kb2FEMEQSFgyO2Q0yJHLReWY0NUrpGg4n8kFpKMG6Q0mGTKiMiK02azDH-NEk1Q.jpg?rlkey=f7tpksv3kupdfdeeabzuy1p7m&st=go484jt6&raw=1',
-                    '強い腰痛　膝痛の痛みを抑えます。',
-                    '¥1650',
-                    '10分'
-                );
-            } else if (treatmentId === 'treatment5') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '全身同時6照射(30分)',
-                    'https://www.dropbox.com/scl/fi/r7avmzxfgfwq4myqua0lt/dffdsfs.png?rlkey=fzl9868strc98vi3vrcqxj5ps&st=b4qcjw6l&raw=1',
-                    '全身の肌に直接、照射します。血流を良くし治癒力を高めます。',
-                    '¥4950',
-                    '30分'
-                );
-            } else if (treatmentId === 'treatment6') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    'お試しホワイトニング-オープン記念 初回無料体験',
-                    'https://www.dropbox.com/scl/fi/0b38t2mdikif1f7o08ny3/.jpg?rlkey=552lj6lx1dv4qmbmdpj0pig9u&st=8nr3ht9g&raw=1',
-                    '体験後に口コミ入力&次回ご予約&お会計をしていただける方は、8分×2回照射を無料でお試しできます♪※サロン用ジェル、セルフでの施術。',
-                    '￥0',
-                    '100分'
-                );
-            } else if (treatmentId === 'treatment7') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    'お手軽コース(10分×2照射)',
-                    'https://www.dropbox.com/scl/fi/id6re8upqiap246vmk8wj/10-2.jpg?rlkey=08csv7nxsqq7alk6vme88iex0&st=ebizzyri&raw=1',
-                    'お手軽コースで完璧な美白に最短で♪',
-                    '￥4,800円〜',
-                    '30分'
-                );
-            } else if (treatmentId === 'treatment8') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '特別コース(15分×3照射)',
-                    'https://www.dropbox.com/scl/fi/2tzpj9b5gf1seo2uynnp3/15-3.png?rlkey=otujlkbmhdwmqi8voyceskg3g&st=8w83k6fx&raw=1',
-                    '導入キャンペーン中！お得価格で利用いただけます。回数を重ねることで本来の白さになります。',
-                    '￥7,500円〜',
-                    '60分'
-                );
-            } else if (treatmentId === 'treatment9') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '医療提携ホワイトニング都度払い',
-                    'https://www.dropbox.com/scl/fi/l6jh2kqhocbdkc0grkk9f/.png?rlkey=66zsex6o4z8dotcgpq5zmfbns&st=in9fz91s&raw=1',
-                    '2回目以降　都度払いでのご来店に利用ください。※ジェルをお持ちでない方は別途必要ですので問い合わせいただけばご案内いたします。※キャンペーン中！超お得回数券もご利用ください',
-                    '¥7700',
-                    '90分'
-                );
-            } else if (treatmentId === 'treatment10') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '医療提携ホワイトニング3日券',
-                    'https://www.dropbox.com/scl/fi/vuo1enb3ck5kaysdq2j74/3.png?rlkey=y55xiiusv3t8cuafnsmzbsvsp&st=fvs0kxwk&raw=1',
-                    '笑った時に美しいと思われる歯になりたい方におすすめ',
-                    '¥18000',
-                    '90分'
-                );
-            } else if (treatmentId === 'treatment11') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '初回その場でご契約15000円医療提携ホワイトニング5日券',
-                    'https://www.dropbox.com/scl/fi/fb97pof2riz6tu3j4z6dg/15000-5.png?rlkey=ew1b3092p9uu1ohvj8a9rcr9o&st=zfe0xg9t&raw=1',
-                    '有名人のようなキラキラな歯になりたい方におすすめ',
-                    '¥25000',
-                    '90分'
-                );
-            } else if (treatmentId === 'treatment12') {
-                treatmentText.innerHTML = createTreatmentContent(
-                    '回数券をお持ちの方',
-                    'https://www.dropbox.com/scl/fi/vc5v5emk4ervw88dtdk79/.png?rlkey=j3jzzn4ta84hdo8w4vozggto6&st=xib32n46&raw=1',
-                    '※こちらは回数券をお持ちの方',
-                    '',
-                    '90分'
-                );
-            } else {
-                treatmentText.innerHTML = '';
-            }
-
-            // 移動させる
-            button.parentNode.insertBefore(document.getElementById("treatment-text"), button.nextSibling);
-
-            if (selectedSymptom.length > 0) {
-                selectedMenusDisplay.innerHTML = `
-        <div class="menu-items-wrapper">
-            ${selectedSymptom.map(item => `
-                <div class="menu-item">
-                    <span>《${item.category}》<br>${item.name}</span>
-                    <button class="remove-button" data-category="${item.category}" data-name="${item.name}" onclick="removeSymptom(this)">✕</button>
-                </div>
-            `).join('')}
-        </div>
-    `;
-                selectedMenusDisplay.style.display = 'block';
-            } else {
-                selectedMenusDisplay.innerHTML = '';
-                selectedMenusDisplay.style.display = 'none';
-            }
-
-
-            treatmentText.style.display = 'block';
-
             updateDisplayInfo();
         }
 
-function removeSymptom(button) {
-    const category = button.getAttribute('data-category');
-    const name = button.getAttribute('data-name');
+        function removeSymptom(button) {
+            const menuId = button.getAttribute('data-menu-id');
+            selectedFullDate = '';
 
-    // active を外す
-    const buttons = document.querySelectorAll('.symptoms button');
-    buttons.forEach(btn => {
-        if (btn.textContent === name && btn.getAttribute('data-category') === category) {
-            btn.classList.remove('active');
+            // active を外す
+            document.querySelectorAll('.symptoms button.active').forEach(btn => {
+                if (btn.getAttribute('data-menu-id') === menuId) {
+                    btn.classList.remove('active');
+                }
+            });
+
+            const treatmentText = document.getElementById('treatment-text');
+            if (treatmentText.getAttribute('data-menu-id') === menuId) {
+                treatmentText.style.display = 'none';
+            }
+
+            recalc();
+            updateSelectedMenusDisplay();
+            updateCalendarVisibility();
+            fetchAvailability(currentDate);
+            updateDisplayInfo();
         }
-    });
-
-    // selectedSymptom から削除
-    selectedSymptom = selectedSymptom.filter(item => !(item.category === category && item.name === name));
-
-    // 時間と価格を再計算
-    selectedMenuTime = 0;
-    menuPrice = 0;
-    selectedSymptom.forEach(item => {
-        selectedMenuTime += menuTimes[item.name] || 0;
-        const btn = [...document.querySelectorAll('.symptoms button')].find(
-            b => b.textContent === item.name && b.getAttribute('data-category') === item.category
-        );
-        if (btn) {
-            menuPrice += parseInt(btn.getAttribute('data-price'), 10) || 0;
-        }
-    });
-
-    updateSelectedMenusDisplay();
-    updateDisplayInfo();
-
-    // 👇ここを追加（treatment-text非表示処理）
-    const treatmentText = document.getElementById("treatment-text");
-    if (selectedSymptom.length === 0 && treatmentText) {
-        treatmentText.style.display = 'none';
-    }
-}
 
         function updateSelectedMenusDisplay() {
-            const selectedMenusDisplay = document.getElementById("selected-menus-display");
+            const selectedMenusDisplay = document.getElementById('selected-menus-display');
 
             if (selectedSymptom.length > 0) {
-                selectedMenusDisplay.innerHTML = `
-            <div class="menu-items-wrapper">
-                ${selectedSymptom.map(item => `
-                    <div class="menu-item">
-                        <span>《${item.category}》<br>${item.name}</span>
-                        <button class="remove-button" data-category="${item.category}" data-name="${item.name}" onclick="removeSymptom(this)">✕</button>
-                    </div>
-                `).join('')}
-            </div>
-        `;
+                selectedMenusDisplay.innerHTML = '<div class="menu-items-wrapper">' +
+                    selectedSymptom.map(function (item) {
+                        return '<div class="menu-item">' +
+                            '<span>《' + item.category + '》<br>' + item.name + '</span>' +
+                            '<button class="remove-button" data-menu-id="' + item.id + '" onclick="removeSymptom(this)">✕</button>' +
+                            '</div>';
+                    }).join('') +
+                    '</div>';
                 selectedMenusDisplay.style.display = 'block';
             } else {
                 selectedMenusDisplay.innerHTML = '';
                 selectedMenusDisplay.style.display = 'none';
+                document.getElementById('treatment-text').style.display = 'none';
             }
         }
 
         function selectirradiations(button) {
+            const option = OPTIONS[button.getAttribute('data-option-id')];
+
+            // 対応するメインメニューが未選択の場合は追加できない
+            if (!button.classList.contains('active')) {
+                const hasMain = selectedSymptom.some(function (item) { return MENUS[item.id].group === option.group; });
+                if (!hasMain) {
+                    alert('先に' + GROUP_LABEL[option.group] + 'をお選びください。');
+                    return;
+                }
+            }
+
             // 選択された日時をリセット
             selectedFullDate = '';
 
             // ボタンの選択状態を切り替える
             button.classList.toggle('active');
 
-            // 選択されたオプションを取得
-            const selectedButtons = document.querySelectorAll('.irradiations button.active');
-            const selectedIrradiations = Array.from(selectedButtons).map(btn => btn.innerText);
-            irradiationsCount = selectedIrradiations.join(', ');
+            recalc();
 
-            // すべてのオプションの価格を再計算
-            optionsPrice = 0; // 全体をリセットして再計算
-            let totalirradiationsTime = 0; // 選択されたすべてのオプションの合計時間
-            selectedButtons.forEach(btn => {
-                const price = parseInt(btn.getAttribute('data-price'), 10);
-                optionsPrice += price;
-
-                // 各オプションの時間を加算
-                const irradiationName = btn.innerText;
-                const irradiationTime = irradiationsTimes[irradiationName] || 0;
-                totalirradiationsTime += irradiationTime;
-            });
-
-            // selectedirradiationsTimeに合計時間を設定
-            selectedirradiationsTime = totalirradiationsTime;
-
-            console.log('選択されたオプションの合計時間:', selectedirradiationsTime);
+            console.log('選択された追加メニューの合計時間:', selectedirradiationsTime);
 
             // カレンダーを更新するために取得する日付を渡す
             fetchAvailability(currentDate);
@@ -1653,66 +2047,72 @@ function removeSymptom(button) {
             updateDisplayInfo();
         }
 
-        function updateTotalAmount() {
-            totalAmount = menuPrice + optionsPrice; // オプションの価格も含める
-            updateDisplayInfo(); // 表示を更新
-        }
+        // 初期状態でメニューセクションを非表示にする
+        document.getElementById('course').style.display = 'none';
+        document.getElementById('menuSections').style.display = 'none';
 
         function selectVisit(element) {
-            // 選択された日時をリセット
-            selectedFullDate = '';
-
+            // 訪問回数ボタンの選択状態をリセット
             document.getElementById('firstVisit').classList.remove('active');
             document.getElementById('repeatVisit').classList.remove('active');
+
+            // クリックされたボタンを選択状態にする
             element.classList.add('active');
-            visitCount = element.innerText;
 
-            // 選択された訪問回数に対応する時間を取得
-            selectedVisitTime = visitTimes[visitCount];
+            // 選択された訪問回数を変数に格納
+            visitCount = element.innerText.trim();
 
-            console.log('選択された訪問回数の時間:', selectedVisitTime);
+            // 来店回数が選択されたらメニューセクションを表示する
+            document.getElementById('course').style.display = 'block';
+            document.getElementById('menuSections').style.display = 'block';
+            document.querySelector('.info-text').style.display = 'block';
 
-            // カレンダーを更新するために取得する日付を渡す
+            // 来店回数に対応するカテゴリーボタンだけを表示
+            document.querySelectorAll('.menu-sections button').forEach(button => {
+                button.classList.remove('active');
+                button.style.display = button.getAttribute('data-visit') === visitCount ? 'inline-block' : 'none';
+            });
+
+            // メニュー・追加メニュー・メニューセクションをリセット
+            document.querySelectorAll('.symptoms button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.irradiations button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.menu-section').forEach(section => section.classList.remove('active'));
+            document.getElementById('treatment-text').style.display = 'none';
+
+            selectedFullDate = '';
+            recalc();
+            updateSelectedMenusDisplay();
+            updateCalendarVisibility();
+
+            // 表示更新
+            updateDisplayInfo();
+
+            // カレンダーの更新
             fetchAvailability(currentDate);
         }
 
         function showMenu(menu) {
-            // `treatment-text` を非表示にする
-            document.getElementById("treatment-text").style.display = "none";
+            // 詳細カードを非表示にする
+            document.getElementById('treatment-text').style.display = 'none';
 
-            // 選択されたメニューの名前を取得
-            let selectedButton = document.querySelector(`.menu-sections button[onclick="showMenu('${menu}')"]`);
-            if (selectedButton) {
-                selectedMenu = selectedButton.innerText;
-            }
+            const selectedButton = document.querySelector('.menu-sections button[onclick="showMenu(\'' + menu + '\')"]');
 
-            // すべてのメニューボタンの選択状態をリセット
+            // すべてのカテゴリーボタンの選択状態をリセット
             document.querySelectorAll('.menu-sections button').forEach(button => {
                 button.classList.remove('active');
             });
 
-            // 選択されたメニューセクションを表示
+            // すべてのメニューセクションを非表示
             document.querySelectorAll('.menu-section').forEach(section => {
                 section.classList.remove('active');
             });
 
-            // 対応するメニューボタンを選択状態にする
             if (selectedButton) {
                 selectedButton.classList.add('active');
             }
 
-            // 選択されたメニューセクションを表示
+            // 選択されたメニューセクションを表示（選択済みのメニューは保持する）
             document.getElementById(menu).classList.add('active');
-
-            // `treatment-text` の内容をリセット
-            document.getElementById("treatment-text").innerHTML = "";
-
-            // メニューとオプションをリセット
-            selectedSymptom = '';      // メニューのリセット
-            irradiationsCount = '';    // オプションのリセット
-            menuPrice = 0;             // メニューの価格リセット
-            optionsPrice = 0;          // オプションの価格リセット
-            totalAmount = 0;           // 合計金額リセット
 
             // 表示を更新
             updateDisplayInfo();
@@ -1737,59 +2137,64 @@ function removeSymptom(button) {
             const date = new Date(selectedDay);
 
             // 日付部分を「○○年○○月○○日 ○○:○○」形式に変換
-            selectedFullDate = `${date.getFullYear()}年${('0' + (date.getMonth() + 1)).slice(-2)}月${('0' + date.getDate()).slice(-2)}日 ${selectedTime}`;
+            selectedFullDate = date.getFullYear() + '年' + ('0' + (date.getMonth() + 1)).slice(-2) + '月' + ('0' + date.getDate()).slice(-2) + '日 ' + selectedTime;
 
             // 希望日時を即座に更新
             updateDisplayInfo();
         }
 
         function submitForm() {
-            const formData = {
-                name: document.getElementById('name').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                visitCount: visitCount,
-                selectedMenu: selectedMenu,
-                selectedSymptom: selectedSymptom && selectedSymptom.length > 0 ? selectedSymptom : null, // 空の選択肢をチェック
-                irradiationsCount: irradiationsCount,
-                dates: selectedFullDate ? [selectedFullDate] : null, // 空チェック
-                message: document.getElementById('message').value.trim()
-            };
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
 
             // フォームデータのチェック
-            if (!formData.name) {
+            if (!name) {
                 alert('お名前を入力してください。');
                 return;
             }
 
-            if (!formData.phone) {
+            if (!phone) {
                 alert('電話番号を入力してください。');
                 return;
             }
 
-            if (!formData.selectedSymptom) {
+            if (!visitCount) {
+                alert('ご来店回数を選択してください。');
+                return;
+            }
+
+            if (selectedSymptom.length === 0) {
                 alert('メニューを選択してください。');
                 return;
             }
 
-            if (!formData.dates) {
+            if (!selectedFullDate) {
                 alert('希望日時を選択してください。');
                 return;
             }
 
-            // selectedSymptomを文字列に整形
-            const selectedSymptomText = formData.selectedSymptom
-                ? formData.selectedSymptom.map(item => `${item.name}`).join(',')
-                : 'メニュー未選択';
+            // メニュー名をカンマ区切りに整形（追加メニューは接頭辞を付けて区別する）
+            const menuNames = selectedSymptom.map(function (item) { return item.name; })
+                .concat(selectedOptions.map(function (o) { return OPTION_PREFIX + o.name; }));
 
-            // irradiationsCountの整形（nullチェック）
-            const irradiationsText = formData.irradiationsCount || '';
+            // ※「メニュー：」「所要時間：」「合計金額：」は必ず「希望日時：」より前に置く（GAS側の読み取り順）
+            const text = '【予約フォーム】\n' +
+                'お名前：' + name + '\n' +
+                '電話番号：' + phone + '\n' +
+                'ご来店回数：' + visitCount + '\n' +
+                'メニュー：' + menuNames.join(',') + '\n' +
+                '所要時間：' + getTotalMinutes() + '分\n' +
+                '合計金額：' + yen(menuPrice + optionsPrice) + '\n' +
+                '希望日時：\n' + selectedFullDate + '\n' +
+                'メッセージ：' + message;
 
             liff.sendMessages([{
                 type: 'text',
-                text: `【予約フォーム】\nお名前：${formData.name}\n電話番号：${formData.phone}\nご来店回数：${formData.visitCount}\nコース：${formData.selectedMenu}\nメニュー：${selectedSymptomText},${irradiationsText}\n希望日時：\n${formData.dates[0]}\nメッセージ：${formData.message}`
+                text: text
             }]).then(() => {
                 /* メッセージ送信成功時の処理 */
-                alert('当日キャンセルは無いようにお願いいたします。');
+                alert('当日キャンセルは無いようにお願いいたします。キャンセル料発生いたします。');
                 /* LIFFウィンドウを閉じる */
                 liff.closeWindow();
             }).catch((err) => {
@@ -1818,7 +2223,7 @@ function removeSymptom(button) {
                 return;
             }
 
-            const url = 'https://script.google.com/macros/s/AKfycbzQHD-N6LFHChIAcYw0pN7BvMY18WnVskzJ5rCf5Z_SpjJg6-S4h3bfX5tpuc05DTVcPw/exec' +
+            const url = 'https://script.google.com/macros/s/AKfycbwCxnJaxGZ46c3TnnesuZcD_zuxuVoSHoDHo5MxkRzChcK5vZDwBs4HstzkXO-KLyuDYA/exec' +
                 `?startTime=${startTime.toISOString()}&endTime=${endTime.toISOString()}`;
 
             try {
@@ -1847,43 +2252,46 @@ function removeSymptom(button) {
         }
 
         function updateCalendar(availability, businessDays) {
-            const calendar = document.getElementById('calendar1');
-            const table = calendar.querySelector('table tbody');
+            const calendar = document.getElementById('calendar1'); // カレンダーを取得
+            const table = calendar.querySelector('table tbody'); // カレンダーのテーブル要素を取得
 
+            // 表示する時間帯のリスト（09:00から17:00までの15分刻み）
             const times = [
-                '08:30', '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-                '12:00', '12:30', '13:00', '13:30',
-                '14:00', '14:30', '15:00', '15:30',
-                '16:00', '16:30', '17:00', '17:30',
-                '18:00'
+                '08:30', '09:00', '09:30', '10:00',
+                '10:30', '11:00', '11:30', '12:00',
+                '12:30', '13:00', '13:30', '14:00',
+                '14:30', '15:00', '15:30', '16:00',
+                '16:30', '17:00', '17:30', '18:00',
             ];
 
+            // カレンダーに行がまだない場合、時間ごとに新しい行を作成
             if (table.rows.length === 0) {
                 for (const time of times) {
-                    const row = document.createElement('tr');
-                    const timeCell = document.createElement('td');
-                    timeCell.textContent = time;
-                    row.appendChild(timeCell);
+                    const row = document.createElement('tr'); // 新しい行を作る
+                    const timeCell = document.createElement('td'); // 時間を表示するセルを作る
+                    timeCell.textContent = time; // セルに時間を設定
+                    row.appendChild(timeCell); // 行に時間のセルを追加
 
+                    // 7日分のセルを作る（月〜日）
                     for (let i = 0; i < 7; i++) {
-                        const cell = document.createElement('td');
-                        cell.addEventListener('click', () => selectDate(cell));
-                        row.appendChild(cell);
+                        const cell = document.createElement('td'); // 各日のセルを作成
+                        cell.addEventListener('click', () => selectDate(cell)); // クリックイベントを追加
+                        row.appendChild(cell); // 行にセルを追加
                     }
 
-                    table.appendChild(row);
+                    table.appendChild(row); // テーブルに行を追加
                 }
             }
 
-            // テーブルのヘッダーを更新
+            // カレンダーのヘッダーを更新（例えば曜日など）
             updateCalendarHeader(currentDate);
 
-            // 各セルを空白にリセットし、クラスもリセット
+            // 全てのセルをリセット（内容とクラス名をクリア）
             for (let row of table.rows) {
                 for (let i = 1; i < row.cells.length; i++) {
-                    row.cells[i].textContent = '';
-                    row.cells[i].removeAttribute('data-date');
-                    row.cells[i].classList.remove('available', 'unavailable', 'selected');
+                    row.cells[i].textContent = ''; // セルの内容を空にする
+                    row.cells[i].removeAttribute('data-date'); // 日付属性を削除
+                    row.cells[i].classList.remove('available', 'unavailable', 'selected'); // クラスをリセット
                 }
             }
 
@@ -1908,126 +2316,105 @@ function removeSymptom(button) {
                 for (let j = 0; j < times.length; j++) {
                     const cell = table.rows[j].cells[i + 1];
 
+    // 月曜(1)と木曜(4)は常に✕
+    if (day.getDay() === 1 || day.getDay() === 4) {
+        cell.textContent = '✕';
+        cell.classList.add('unavailable');
+        continue;
+    }
+
+    // 日曜(0)の 17:00〜19:00 は✕
+    if (day.getDay() === 0) {
+        const hour = parseInt(times[j].split(':')[0], 10);
+        const minute = parseInt(times[j].split(':')[1], 10);
+        const slotTime = hour + minute / 60; // 17.0, 17.5 などの形で比較できる
+
+        if (slotTime >= 17 && slotTime < 19) {
+            cell.textContent = '✕';
+            cell.classList.add('unavailable');
+            continue;
+        }
+    }
+
+// 月(1)〜金(5) ＆ 日(0) の 08:00〜08:59 は✕
+if ((day.getDay() >= 1 && day.getDay() <= 5) || day.getDay() === 0) {
+    const hour = parseInt(times[j].split(':')[0], 10);
+    const minute = parseInt(times[j].split(':')[1], 10);
+    const slotTime = hour + minute / 60;
+
+    if (slotTime >= 8 && slotTime < 9) {
+        cell.textContent = '✕';
+        cell.classList.add('unavailable');
+        continue;
+    }
+}
+
+                    // すでにセルが✕の場合はスキップする
+                    if (cell.textContent === '✕') {
+                        continue;
+                    }
+
                     const slotStart = new Date(day);
                     slotStart.setHours(parseInt(times[j].split(':')[0]), parseInt(times[j].split(':')[1]), 0, 0);
 
-                    let slotEnd = new Date(slotStart);
+                    const slotEnd = new Date(slotStart);
                     let menuDuration = selectedMenuTime || 10;
                     let visitDuration = selectedVisitTime || 0;
                     let irradiationsDuration = selectedirradiationsTime || 0;
 
-                    // 仮に終了時間を計算
+                    // メニュー時間と訪問回数の時間を合計して、終了時間を設定
                     slotEnd.setMinutes(slotStart.getMinutes() + menuDuration + visitDuration + irradiationsDuration);
 
-                    // 日付を跨ぐ場合は✕
-                    if (slotEnd.getDate() !== slotStart.getDate()) {
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                        continue;
-                    }
-
-                    // 過去の時間は✕
+                    // ここで終了時間を使った条件処理を行う
+                    // 例えば、リアルタイムで既に過ぎた時間帯は×にする
                     if (slotStart < now) {
                         cell.textContent = '✕';
                         cell.classList.add('unavailable');
                         continue;
                     }
 
-                    // 月火水木金日 08:30〜08:59は✕
-                    const blockedDays = [1, 2, 3, 4, 5, 0]; // 月火水木金日
-                    const dayOfWeek = slotStart.getDay();
-                    const hour = slotStart.getHours();
-                    const minute = slotStart.getMinutes();
-
-                    if (
-                        blockedDays.includes(dayOfWeek) &&
-                        (hour === 8 && minute >= 30 && minute <= 59)
-                    ) {
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                        continue;
-                    }
-
-                    // 日曜日 17:01〜19:00 は ✕
-                    if (
-                        slotStart.getDay() === 0 && // 日曜日
-                        (
-                            (slotStart.getHours() === 17 && slotStart.getMinutes() >= 1) ||
-                            (slotStart.getHours() === 18) // 18:00〜18:59
-                        )
-                    ) {
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                        continue;
-                    }
-
-                    // 3ヶ月以上先の日付は✕
-                    const threeMonthsLater = new Date();
-                    threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
-                    if (slotStart > threeMonthsLater) {
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                        continue;
-                    }
-
-                    // 当日の営業時間内かどうか（Googleカレンダーイベント）
-                    const isBusinessEventTime = businessEventTimes.some(event => {
-                        return slotStart >= event.start && slotEnd <= event.end;
-                    });
-
-                    // 通常の営業日（手動設定されたbusinessDays）
                     const isBusinessDay = businessDays.some(businessDay => {
                         const businessDayStart = new Date(businessDay.start);
                         const businessDayEnd = new Date(businessDay.end);
                         return slotStart >= businessDayStart && slotEnd <= businessDayEnd;
                     });
 
-                    // 営業日以外の重複イベントを取得
-                    const relevantEvents = availability.filter(slot => {
-                        const eventStart = new Date(slot.startTime);
-                        const eventEnd = new Date(slot.endTime);
-                        return slot.title !== "営業日" && eventStart < slotEnd && eventEnd > slotStart;
+                    const isBusinessEventTime = businessEventTimes.some(event => {
+                        return slotStart < event.end && event.start < slotEnd;
                     });
 
-                    // 同時刻に3件以上予約があると✕
-                    let overLimit = false;
-                    for (let checkTime = new Date(slotStart.getTime()); checkTime < slotEnd; checkTime.setMinutes(checkTime.getMinutes() + 1)) {
-                        let overlapping = 1; // 自予約を含む
-                        relevantEvents.forEach(slot => {
-                            const eventStart = new Date(slot.startTime);
-                            const eventEnd = new Date(slot.endTime);
-                            if (eventStart <= checkTime && eventEnd > checkTime) {
-                                overlapping++;
-                            }
-                        });
-                        if (overlapping >= 3) {
-                            overLimit = true;
-                            break;
-                        }
-                    }
+                    const count = availability.reduce((acc, slot) => {
+                        const eventStart = new Date(slot.startTime);
+                        const eventEnd = new Date(slot.endTime);
 
-                    // 最終的な可否判定
-                    if (isBusinessEventTime && !overLimit) {
+                        if (eventStart < slotEnd && slotStart < eventEnd && slot.title !== "営業日") {
+                            return acc + 1;
+                        }
+                        return acc;
+                    }, 0);
+
+                    // 営業日のイベント時間内に他のイベントがある場合
+                    if (isBusinessEventTime && count > 0) {
+                        cell.textContent = '✕';
+                        cell.classList.add('unavailable');
+                    }
+                    // 営業日のイベント時間（他のイベントがない場合）
+                    else if (isBusinessEventTime) {
                         cell.textContent = '◯';
                         cell.classList.add('available');
-                    } else if (isBusinessEventTime && overLimit) {
+                    }
+                    // 営業日で、指定されている時間以外の時間は×
+                    else if (businessEventTimes.length > 0) {
                         cell.textContent = '✕';
                         cell.classList.add('unavailable');
-                    } else if (slotStart.getDay() === 1 && !isBusinessDay && businessEventTimes.length === 0) {
-                        // 日曜日で、営業日でない場合は ✕
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                    } else if (slotStart.getDay() === 4 && !isBusinessDay && businessEventTimes.length === 0) {
-                        // 日曜日で、営業日でない場合は ✕
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                    } else if (isBusinessDay && !overLimit) {
+                    }
+                    // 営業日でかつ他のイベントがない場合
+                    else if (isBusinessDay && count === 0) {
                         cell.textContent = '◯';
                         cell.classList.add('available');
-                    } else if (!isBusinessEventTime && businessEventTimes.length > 0) {
-                        cell.textContent = '✕';
-                        cell.classList.add('unavailable');
-                    } else if (!overLimit) {
+                    }
+                    // それ以外の条件
+                    else if (count <= 0) {
                         cell.textContent = '◯';
                         cell.classList.add('available');
                     } else {
@@ -2035,8 +2422,6 @@ function removeSymptom(button) {
                         cell.classList.add('unavailable');
                     }
 
-
-                    // セルにこの時間帯のデータ属性を追加（ISO形式の日時）
                     cell.setAttribute('data-date', slotStart.toISOString());
                 }
             }
